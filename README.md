@@ -73,22 +73,29 @@
 
 ## 轮到你了
 
-把下面这句话发给电脑上的 **Codex 或 Claude Code**，让你的 AI 变成专属系统精灵。
+把这句话发给电脑上的 **Codex 或 Claude Code**。
 
 ```text
 请用 https://github.com/Tomwmg/zenith-ai 唤醒我的专属人生修炼系统。
 ```
 
-说一个哪怕听起来有点离谱的愿望。AI 会按你的起点下发第一关。**你在现实里行动，它在本机记住进度。** 下次打开同一份项目，只要说「小辰怡，继续修炼」。
+**这份 README 的下一页，是你和 AI 的对话。** 你可以带着一个愿望来，也可以只带着好奇心，问它「这套系统能帮我做什么？我该从哪儿开始？」它会从你的近况聊起，陪你找到今天就能迈出的第一步。剩下的，留给你和 AI 一起探索。
+
+<details>
+<summary>使用权限、体验演示与继续修炼</summary>
 
 不用写代码，也不用预装 Node.js。AI 需要有权读取仓库、写本机文件和执行命令。私有期间，只有获准的账号能通过链接取回项目。
 
 **想先试一关？** 告诉 AI「小辰怡，演示雷小米的一句话发布会，别动我的档案」。也可以双击 `index.html`，点 **唤醒系统 → 体验觉醒**，任选 **跑步、做产品、写歌**。
 
+**想接着上次练？** 打开同一份项目，对 AI 说「小辰怡，继续修炼」。
+
+</details>
+
 <details>
 <summary>给接到链接的 AI · 从这里开始</summary>
 
-已有这份项目就沿用。否则将完整项目取到新的私人目录，别覆盖已有文件。进入项目，读 [AGENTS.md](AGENTS.md) 和[唤醒技能](.agents/skills/zenith-ai/SKILL.md)。macOS 和 Linux 运行 `sh scripts/zenith awaken`，Windows PowerShell 用 `.\scripts\zenith.ps1 awaken`。新档首次回应沿用 `data.message` 的中英文开场白，只问宿主愿望。已经说过就直接下发任务。先约定动作、奖励和记录范围，确认后才建档、接取。回报后按实际结果结算。已有档案就接着上次。只看示范时，跑步用 `demo`，做产品用 `demo pitch`，写歌用 `demo song`，对比职业战力用 `demo compare`，均不读写个人档案。
+已有这份项目就沿用。否则将完整项目取到新的私人目录，别覆盖已有文件。进入项目，读 [AGENTS.md](AGENTS.md) 和[唤醒技能](.agents/skills/zenith-ai/SKILL.md)。macOS 和 Linux 运行 `sh scripts/zenith awaken`，Windows PowerShell 用 `.\scripts\zenith.ps1 awaken`。新档首次回应沿用 `data.message` 的中英文开场白。用户问用途或不知从哪开始时，先用一个贴近他生活的例子说明能帮他做什么，再问一个关于近况的问题，顺着回答带他试第一步。已有愿望就直接回应。先约定动作、奖励和记录范围，确认后才建档、接取。回报后按实际结果结算。已有档案就接着上次。只看示范时，跑步用 `demo`，做产品用 `demo pitch`，写歌用 `demo song`，对比职业战力用 `demo compare`，均不读写个人档案。
 
 </details>
 
