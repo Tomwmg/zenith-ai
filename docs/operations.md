@@ -16,7 +16,13 @@ macOS、Linux 使用 `sh scripts/zizai`，Windows PowerShell 将相同参数交�
 
 在项目根目录运行命令。统一用下方入口，无需用户预先安装 Node.js 或 npm。只想体验时运行 `sh scripts/zizai demo`，会在内存演示一次自我介绍任务，从拟定到行动，再读回 1/1 待验收。旧的分段泳程示例用 `sh scripts/zizai demo swim`。两例均不读写个人档。命令清单见 `sh scripts/zizai help`。
 
-用户要唤醒或继续时运行 `sh scripts/zizai awaken`，这是只读命令。返回 `data.state=new` 时，按问题收集昵称、愿望和今天可用的时间，给一条主线草案。返回 `resume` 时按 `data.main` 接续，用 `view tasks --id` 按需回读行动。意外错误要先解决，不能按无档处理。`status` 对空档另有 `NO_SAVE` 标识。
+用户要唤醒或继续时运行 `sh scripts/zizai awaken`，这是只读命令。返回 `data.state=new` 时，按下节引导。返回 `resume` 时按 `data.main` 接续，用 `view tasks --id` 按需回读行动。意外错误要先解决，不能按无档处理。`status` 对空档另有 `NO_SAVE` 标识。
+
+### 首次测评
+
+1. 先问昵称和测评意愿。想先定目标可以跳过测评。说明存档在本机以明文保存，外部 AI 可能收到命令输出。本人确认后按下节第一步建档，已有档案直接沿用。初始值只表示统一起点。
+2. 有实际成绩时，先按[测评与日常记录](#测评与日常记录)核对测法和是否同意记录，再预演、保存。用户选择打开共享面板时执行 `sh scripts/zizai panel`。按 [README 的操作步骤](../README.md#轮到你了) 做记忆或感知测评。每项做完先在结果页选「拓展考核」并确认记录。只想保留练习时保留「仅训练」。网页已存的成绩直接回读，切勿重复录入。
+3. 用 `status` 和 `view power` 报告当前战力、境界、已测项目与下一境缺口。不要用示例数字、未测项目或个人推断赋分。此时再问目标和时间。拟主线后按本人的决定保存、接取。成绩变化、主线计次和验收分开确认。
 
 ### 首次写入示例
 
