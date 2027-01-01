@@ -3,10 +3,9 @@
 const fs=require('node:fs');
 const path=require('node:path');
 const {createHash,randomBytes}=require('node:crypto');
-const {readBook}=require('../cli/store.cjs');
+const {readBook,home:folder}=require('../cli/store.cjs');
 const slots=['hero','companion','theme'];
 const maxBytes=5*1024*1024;
-const folder=process.env.ZIZAI_HOME ? path.resolve(process.env.ZIZAI_HOME) : path.resolve(__dirname,'../.local');
 function check(ok){if(!ok)throw Error('invalid input')}
 function target(cur,key){
   check(slots.includes(key));

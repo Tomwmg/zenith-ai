@@ -11,7 +11,7 @@ const wish = '宿主，你想成为什么样的人？';
 function awaken(book) {
   const {custom,appearanceMode} = preferences(book?.cur);
   if (!book) return {saved:false, data:{
-    state:'new', custom, message:'叮！这次，主角是你。\n我是你的系统精灵' + custom.spirit + '。' + wish,
+    state:'new', custom, message:'叮！这次，主角是你。\nThis time, you’re the hero.\n我是你的系统精灵' + custom.spirit + '。' + wish,
     questions:{wish}
   }};
   const s = status(book.cur);
@@ -179,7 +179,19 @@ const creativeExamples = {
   }
 };
 
+function demoCompare() {
+  const cards = engine().demoCards();
+  const line = ({name,power}) => name+' · 战力 '+power.toFixed(2);
+  const message = [
+    '【Zenith · 虚构角色对决】',line(cards.pitch),line(cards.song),
+    '相差 '+cards.gap.toFixed(2)+'。如果雷小米把公众演讲练到六阶呢？',
+    line(cards.upgraded)+(cards.tied?'，刚好追平！':'。')
+  ].join('\n');
+  return {demo:true,saved:false,data:{...cards,message}};
+}
+
 function demoCreative(kind) {
+  const card = engine().demoCards()[kind];
   const {name,mission,exchange,report,feedback,next} = creativeExamples[kind];
   const start = journey(createCharacter('宿主'),{kind:'mission',confirmed:true,...mission});
   const {id} = start.result.task;
@@ -189,6 +201,7 @@ function demoCreative(kind) {
   const message = [
     '【虚构演示 · 人物设定和台词均为虚构，不读写个人档】',
     awaken(null).data.message,
+    name+' · 角色战力 '+card.power.toFixed(2),
     name+'：'+task.goal+'。',
     '【新手任务】'+task.name+' · '+task.action,
     '【验收】'+task.criteria,
@@ -201,9 +214,9 @@ function demoCreative(kind) {
     '下一关 · '+task.next
   ].join('\n');
   return {demo:true,saved:false,data:{
-    name,task:task.name,status:task.status,done:task.done,total:task.total,goalStatus:task.result.goal,
+    name,card,task:task.name,status:task.status,done:task.done,total:task.total,goalStatus:task.result.goal,
     gain,promoted:after.realmLevel>before.realmLevel,next:task.next,message
   }};
 }
 
-module.exports = {awaken,journey,demoRun,demoCreative};
+module.exports = {awaken,journey,demoRun,demoCreative,demoCompare};

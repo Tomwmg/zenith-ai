@@ -8,8 +8,8 @@ const {execFileSync} = require('node:child_process');
 const {createCharacter,operate} = require('../cli/gameops.cjs');
 
 test('loopback and CLI share one save, reject stale edits and never serve private files',async t=>{
-  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'zizai-local-'));
-  process.env.ZIZAI_HOME=tmp;
+  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'zenith-local-'));
+  process.env.ZENITH_HOME=tmp;
   const {server,url}=await require('../server.cjs').serve();
   t.after(()=>{server.closeAllConnections();server.close();fs.rmSync(tmp,{recursive:true,force:true})});
   const {origin,hash}=new URL(url);

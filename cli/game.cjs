@@ -3,12 +3,14 @@
 
 const {randomBytes} = require('node:crypto');
 const {createCharacter, operate} = require('./gameops.cjs');
-const {awaken, journey, demoRun, demoCreative} = require('./awakening.cjs');
+const {awaken, journey, demoRun, demoCreative, demoCompare} = require('./awakening.cjs');
 const {readBook, commitBook, StoreError} = require('./store.cjs');
 
-const help = `自在极意 · 人生修炼系统
+const help = `自在极意 · Zenith · AI 人生修炼系统
+This time, you’re the hero.
   node cli/game.cjs awaken           唤醒系统精灵，首次许愿，回来时接续主线，只读
   node cli/game.cjs demo             体验从许愿、接取到突破境界的第一公里，不读写存档
+  node cli/game.cjs demo compare     对比雷小米和周董董的虚构角色战力，不读写存档
   node cli/game.cjs demo pitch       体验虚构的产品主线「一句话发布会」，不读写存档
   node cli/game.cjs demo song        体验虚构的音乐主线「十秒副歌」，不读写存档
   node cli/game.cjs demo speech      体验虚构的自我介绍主线，不读写存档
@@ -28,7 +30,7 @@ preview 和 save 从标准输入读取 {"base":"上次读取的版本","op":{"ki
 自定义示例 {"base":"上次读取的版本","op":{"kind":"customize","spirit":"星星","theme":"星夜"}}。
 可按需修改 name、role、voice、spirit、theme、hero、companion。除 name 外，传 null 恢复默认。
 undo 只接收 {"base":"上次读取的版本"}。不要把敏感内容放进命令行参数。
-存档位于 .local/book.json，可通过 ZIZAI_HOME 指向独立的私人目录。\n`;
+存档位于 .local/book.json，可通过 ZENITH_HOME 指向独立的私人目录。\n`;
 
 function requireInput(ok, message, code='INVALID_INPUT') {
   if (!ok) throw Object.assign(new Error(message), {code});
@@ -105,8 +107,9 @@ function demo(swim) {
 async function main(command, args) {
   if (command === 'demo') {
     if (!args.length) return demoRun();
+    if (args.length === 1 && args[0] === 'compare') return demoCompare();
     requireInput(args.length === 1 && ['pitch','song','swim','speech'].includes(args[0]),
-      '请使用 demo、demo pitch、demo song、demo speech 或 demo swim。');
+      '请使用 demo、demo compare、demo pitch、demo song、demo speech 或 demo swim。');
     if (args[0]==='pitch' || args[0]==='song') return demoCreative(args[0]);
     return demo(args[0] === 'swim');
   }

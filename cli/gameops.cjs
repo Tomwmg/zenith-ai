@@ -7,7 +7,7 @@ function engine(){
  const env={crypto:webcrypto,LIB:{attrs:load('attributes.json'),skills:load('skill-data.json')}};
  env.window=env;
  vm.createContext(env,{codeGeneration:{strings:false,wasm:false}});
- for(const name of ['core','attrs29','assess','quest','honor','flow','portrait','forms','standing29','rank','baseline','results','daybook']){
+ for(const name of ['core','attrs29','assess','quest','honor','flow','portrait','forms','standing29','demo-cards','rank','baseline','results','daybook']){
   vm.runInContext(file('game/'+name+'.js'),env,{filename:name+'.js'});
  }
  env.Forms=vm.runInContext("Forms",env);

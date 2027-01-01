@@ -6,8 +6,8 @@ const path=require('node:path');
 const os=require('node:os');
 const {spawnSync}=require('node:child_process');
 test('personal images stay out of exports and require a paired panel and current profile',async t=>{
-  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'zizai-looks-'));
-  process.env.ZIZAI_HOME=tmp;
+  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'zenith-looks-'));
+  process.env.ZENITH_HOME=tmp;
   const {server,url}=await require('../server.cjs').serve();
   t.after(()=>{server.closeAllConnections();server.close();fs.rmSync(tmp,{recursive:true,force:true})});
   const {hash,origin}=new URL(url);
@@ -50,7 +50,7 @@ test('launcher, panel and standalone page use the README mark and the same awake
   const emblem=read('src/art/emblem.svg');
   // The avatar and the smaller icon have different margins and backgrounds.
   const artwork=svg=>svg.match(/<g [^>]+>.*?<\/g>/gs);
-  const paths=artwork(read('docs/zizai-mark.svg'));
+  const paths=artwork(read('docs/zenith-mark.svg'));
   assert.ok(paths?.length);
   assert.deepEqual(artwork(emblem),paths);
   for(const mode of [{},{connected:true},{inline:true}]){
@@ -58,6 +58,8 @@ test('launcher, panel and standalone page use the README mark and the same awake
     const favicon=html.match(/<link rel="icon" href="data:image\/svg\+xml;base64,([^"]+)"/);
     assert.equal(Buffer.from(favicon[1],'base64').toString(),emblem);
     assert.ok(html.includes(emblem));
+    assert.match(html,/<title>[^<]*Zenith/);
+    assert.ok(html.includes('This time, you’re the hero.'));
     const intro=html.match(/<p class="motto">(.+?)<\/p>/)[1].replace(/<[^>]*>/g,'');
     assert.equal(intro,'叮！这次，主角是你。');
   }

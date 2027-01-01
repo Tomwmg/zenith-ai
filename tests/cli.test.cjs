@@ -10,11 +10,11 @@ const {spawnSync, execFile} = require('node:child_process');
 const command = path.join(__dirname, '../cli/game.cjs');
 
 function fixture(t) {
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'zizai-test-'));
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'zenith-test-'));
   t.after(() => fs.rmSync(tmp, {recursive:true, force:true}));
   const home = path.join(tmp, '虚构档案');
   const file = path.join(home, 'book.json');
-  const options = {cwd:tmp, env:{...process.env, ZIZAI_HOME:home}, encoding:'utf8', timeout:15000};
+  const options = {cwd:tmp, env:{...process.env, ZENITH_HOME:home}, encoding:'utf8', timeout:15000};
   const raw = () => fs.readFileSync(file,'utf8');
   function run(args, input='', ok=true) {
     const r = spawnSync(process.execPath, [command,...args], {
@@ -35,7 +35,7 @@ test('awaken asks for one wish, then resumes the current task without writing', 
   const first = run(['awaken']);
   assert.equal(first.saved, false);
   assert.equal(first.data.state, 'new');
-  assert.equal(first.data.message, '叮！这次，主角是你。\n我是你的系统精灵小辰怡。宿主，你想成为什么样的人？');
+  assert.equal(first.data.message, '叮！这次，主角是你。\nThis time, you’re the hero.\n我是你的系统精灵小辰怡。宿主，你想成为什么样的人？');
   assert.deepEqual(Object.keys(first.data.questions), ['wish']);
   assert.equal(run(['awaken','other'], '', false).code, 'INVALID_INPUT');
   assert.equal(fs.existsSync(home), false);
@@ -237,6 +237,22 @@ test('customization rejects invalid values and keeps local pictures out of CLI r
   assert.equal(raw(), JSON.stringify(old));
 });
 
+test('fictional career cards use the same scoring rules without reading or changing a save', t => {
+  const {home,run,raw}=fixture(t);
+  const compare=()=>run(['demo','compare']);
+  const res=compare();
+  assert.equal(res.demo,true);
+  assert.equal(res.saved,false);
+  const {pitch,song,upgraded,gap,tied,message}=res.data;
+  assert.deepEqual([pitch.power,song.power,upgraded.power,gap,tied],[371.85,382.54,382.54,10.69,true]);
+  assert.equal(fs.existsSync(home),false);
+  assert.match(message,/虚构角色/);
+  run(['init','--stdin'],{name:'临时档'});
+  const before=raw();
+  assert.deepEqual(compare(),res);
+  assert.equal(raw(),before);
+});
+
 test('creative demos settle one fictional task without scoring a person or touching the save', t => {
   const {home,run,raw} = fixture(t);
   const examples = [
@@ -261,7 +277,10 @@ test('creative demos settle one fictional task without scoring a person or touch
     assert.deepEqual([d.gain,d.promoted], [0,false]);
     assert.ok(d.next.includes(next));
     assert.equal(d.message.match(/叮！这次，主角是你。/g)?.length, 1);
-    assert.doesNotMatch(d.message, /战力|境界|晋升|undefined/);
+    assert.equal(d.card.power,kind==='pitch' ? 371.85 : 382.54);
+    assert.equal(d.card.name,name);
+    assert.ok(d.message.includes('角色战力 '+d.card.power));
+    assert.doesNotMatch(d.message, /境界|晋升|undefined/);
     for (const phrase of ['虚构',name,task,'已完成 1/1',...phrases,d.next])
       assert.ok(d.message.includes(phrase), phrase);
     return trial;

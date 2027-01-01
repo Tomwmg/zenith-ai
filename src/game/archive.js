@@ -365,6 +365,9 @@ function tryAwakening(){
  const form=[...page.childNodes],title=$('#panelTitle'),previous=title.textContent;
  // Match the fictional scores in the CLI demo. Never run these actions against the active character.
  const titleLine='叮！这次，主角是你。';
+ const cards=window.demoCards();
+ const card=(profile,scene)=>'<p class="trialReward">'+profile.name+' · '+scene+'</p>'+
+  '<div class="trialStat">角色战力 <strong>'+profile.power.toFixed(2)+'</strong></div>';
  const tracks={
   '跑步':[
   [titleLine,
@@ -392,7 +395,7 @@ function tryAwakening(){
   ],
   '做产品':[
    [titleLine,
-    '<p class="trialReward">雷小米 · 新品发布会</p><p>讲稿第一行写着「我们升级了夜景算法」。第一排的爸妈面面相觑。</p>',
+    card(cards.pitch,'新品发布会')+'<p>「我们升级了夜景算法。」第一排的爸妈面面相觑。</p>',
     '宿主，你想让谁听懂这场发布会？','我想让爸妈也听懂！'],
    ['收到宿主愿望',
     '<p>新手任务 · 一句话发布会</p><p>不用技术词。只说一句话，讲清谁在什么场景能得到什么好处。</p>',
@@ -406,7 +409,7 @@ function tryAwakening(){
   ],
   '写歌':[
    [titleLine,
-    '<p class="trialReward">周董董 · 深夜录音棚</p><p>同一句副歌，连着唱还是中间停一拍？你试了半小时，越听越拿不准。</p>',
+    card(cards.song,'深夜录音棚')+'<p>同一句副歌，连着唱还是中间停一拍？</p>',
     '宿主，你希望听众离开录音棚时还记得什么？','我想写一首听一遍就会哼的歌！'],
    ['收到宿主愿望',
     '<p>新手任务 · 十秒副歌</p><p>录两版十秒原创副歌，第二版中间停一拍。找位朋友各听一遍，别告诉他区别。</p>',

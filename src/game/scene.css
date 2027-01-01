@@ -1,4 +1,3 @@
-.signature{top:46%}
 .saveSpot{position:absolute;bottom:max(3.25dvh,env(safe-area-inset-bottom));right:var(--pad);text-align:center}
 .saveSpot button{display:block;color:#ffebba;font:600 17px/1.55 var(--song);letter-spacing:.18em;padding:2px 6px;margin-left:auto}
 .saveSpot .icon{width:1.5em;height:1.5em;margin-right:.4em}
@@ -24,7 +23,6 @@
 @media(max-aspect-ratio:1/1){
  .credit{display:none}
  .saveSpot{display:none}
- .enter{bottom:9%}
 }
 @media(max-width:850px){
  .saveSpot{display:none}
@@ -40,7 +38,6 @@
 @media(max-height:570px) and (min-aspect-ratio:1/1){
  #currentQuest{width:216px;min-width:0;padding-right:2em}
  .saveSpot,.credit{display:none}
- .signature{top:45%}
 }
 body:not(.earth) #game[data-realm="1"] #river{background-image:var(--realm1,var(--town2))}
 body:not(.earth) #game[data-realm="2"] #river{background-image:var(--realm2,var(--town2))}
@@ -66,31 +63,37 @@ body:not(.earth) #game[data-realm="3"] .walker{filter:brightness(.86) drop-shado
  body:not(.earth) #game[data-realm="4"] #river{background-position:58% 76%}
 }
 
-/* One primary action on the title screen. Keep the logo, motto and button
-   centered together now that there is no additional row below them. */
-@media (aspect-ratio>1/1){
- body #game #start .signature{top:50%}
+#start .brand .roman{font-size:clamp(11px,4.8cqw,26px);letter-spacing:.38em;color:#ffedba;text-shadow:0 1px 4px #032128}
+@media (max-width:600px){
+ #start .brand .chop{right:-7%}
+}
+@media (aspect-ratio>1/1) and (max-aspect-ratio:13/10){
+ body:not(.arrived) .shadows{background:linear-gradient(90deg,#041c2859 38%,transparent 66%)}
 }
 @media (max-aspect-ratio:1/1){
- body #game #start .enter{bottom:max(7dvh,env(safe-area-inset-bottom) + 18px)}
- #start .brand .roman{font-size:clamp(10px,5.1cqw,20px);color:#ffedba;text-shadow:0 1px 4px #032128}
- #start .motto{position:absolute;bottom:max(16.4dvh,calc(env(safe-area-inset-bottom) + 78px));width:100%;margin:0;font-size:clamp(18px,min(5.7vw,3.3dvh),30px)}
- body:not(.arrived) .shadows{background:linear-gradient(#041729d6,rgba(4,27,43,.68) 28%,transparent 45%,transparent 62%,#051826a3 80%,#041828ea)}
+ #start .brand .roman{font-size:clamp(11px,5.7cqw,22px)}
+ #start .motto{margin:0;font-size:clamp(18px,min(5.7vw,3.3dvh),30px)}
+ #start .motto-en{font-size:clamp(14px,min(4.1vw,2.65dvh),24px);margin-bottom:2.8dvh}
+ body:not(.arrived) .shadows{background:linear-gradient(#041729d6,rgba(4,27,43,.68) 28%,transparent 45%,transparent 59%,#051826b0 78%,#041828ea)}
 }
 @media(max-height:500px) and (max-aspect-ratio:1/1){
+ body:not(.arrived) .shadows{background:linear-gradient(#041729d6,#041b2ba6 36%,#041b2b30 57%,#051826a8 73%,#041828ea)}
  #start .signature .brand{width:min(62vw,38dvh)}
  #start .brand .chop{display:none}
- #start .brand .roman{display:none}
  #start .tag{margin:0}
- #start .motto{font-size:16px;bottom:max(22dvh,calc(env(safe-area-inset-bottom) + 68px))}
+ #start .motto{font-size:16px}
 }
 @media(aspect-ratio>1/1) and (max-width:510px){
  #start .signature{left:28%;width:min(48vw,58dvh)}
  #start .tag{font-size:12px;letter-spacing:.12em;white-space:nowrap}
  #start .motto{font-size:14px;letter-spacing:.03em}
+ #start .motto-en{font-size:12px;letter-spacing:.01em}
  #start .enter{min-width:112px}
- #start .brand .roman{font-size:9px}
  #start .brand .chop{display:none}
+}
+@media(max-height:350px){
+ #start .motto-en{display:none}
+ #start .motto{margin-bottom:4dvh}
 }
 .retired-books{margin-top:1.5em;color:var(--muted);font-size:.9em}
 .retired-books>summary{cursor:pointer;padding:.65em 0}

@@ -7,7 +7,7 @@ const read = name => fs.readFileSync(path.join(root, 'src', name), 'utf8');
 const sections = [
   'scene','core','archive','player','attrs29','assess','quest','honor','spirit',
   'compass','reference','motion','ki','ki-panels','forms','evolution','flow',
-  'portrait','standing29','rank','power','baseline','results','daybook','polish',
+  'portrait','standing29','demo-cards','rank','power','baseline','results','daybook','polish',
   'linkui','savelink','shell23','journey23','life23','ability23','hud23','quest24',
   'training24','quest25','progress25','nav25','home26','daily28','boot'
 ];
@@ -64,7 +64,7 @@ function build({inline=false, connected=false}={}) {
 module.exports = {build,art};
 if (require.main === module) {
   const inline=process.argv.includes('--standalone');
-  const target=inline?'dist/zizai-jiyi.html':'index.html';
+  const target=inline?'dist/zenith-ai.html':'index.html';
   const html=build({inline});
   if (process.argv.includes('--check')) {
     if (fs.readFileSync(path.join(root,target),'utf8') !== html) throw Error('请运行 node scripts/build.cjs 更新页面');

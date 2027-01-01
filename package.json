@@ -1,7 +1,7 @@
 {
-  "name": "zizai-jiyi",
+  "name": "zenith-ai",
   "version": "4.4.0",
-  "description": "自在极意 · 由你的 AI 唤醒的本地人生修炼系统",
+  "description": "自在极意 · Zenith · 由你的 AI 唤醒的本地人生修炼系统",
   "license": "MIT",
   "private": true,
   "main": "server.cjs",

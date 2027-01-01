@@ -9,8 +9,9 @@ const { randomBytes } = require('node:crypto');
 const { isDeepStrictEqual: equal } = require('node:util');
 const { engine } = require('./gameops.cjs');
 
-const home = process.env.ZIZAI_HOME
-  ? path.resolve(process.env.ZIZAI_HOME)
+const location = process.env.ZENITH_HOME || process.env.ZIZAI_HOME;
+const home = location
+  ? path.resolve(location)
   : path.resolve(__dirname, '..', '.local');
 const file = path.join(home, 'book.json');
 const lock = path.join(home, '.book.lock');
@@ -162,4 +163,4 @@ function removeBook(base) {
   });
 }
 
-module.exports = { readBook, commitBook, removeBook, StoreError };
+module.exports = { home, readBook, commitBook, removeBook, StoreError };

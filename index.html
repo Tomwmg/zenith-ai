@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#102c30"><title>自在极意 · AI 人生修炼系统 4.4.0</title>
+<meta name="theme-color" content="#102c30"><title>自在极意 Zenith · AI 人生修炼系统 4.4.0</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMiAtMTIgMjgwIDI4MCIgY2xhc3M9InppemFpLW1hcmsiIGFyaWEtaGlkZGVuPSJ0cnVlIj4KPHJlY3QgY2xhc3M9Im1hcmstYmciIHg9Ii0xMiIgeT0iLTEyIiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjI4MCIgcng9IjU0IiBmaWxsPSIjMDkxOTMzIi8+CjxnIGZpbGw9IiNmZmNhNDUiPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIwOSAzMykgc2NhbGUoMC42NiAwLjY2KSIgZD0iTTAgLTUwQzUgLTE4IDE0IC03IDUwIDBDMTQgNyA1IDE4IDAgNTBDLTUgMTggLTE0IDcgLTUwIDBDLTE0IC03IC01IC0xOCAwIC01MFoiLz48Y2lyY2xlIGN4PSIxMzMiIGN5PSI1NiIgcj0iMjMiLz48L2c+CjxnIGZpbGw9IiNmZmZjZjUiPjxwYXRoIGQ9Ik01OSA3NlExMzIgMTExIDIyNiA3MEwxMDEgMTg0UTE2MSAxNTMgMjA5IDE2OUwxODcgMjA3UTEzMCAxODYgMTEgMjQwTDEyMCAxMjRRNjUgMTEzIDI0IDEyOFoiLz48L2c+CjxnIGZpbGw9IiNmZmJhMjciPjxwYXRoIGQ9Ik01MiAyMzVRMTI3IDE5MiAxOTAgMjE5TDIyMyAxNjRMMjEwIDI0M1ExNDIgMjE2IDUyIDIzNVoiLz48L2c+Cjwvc3ZnPgo="><style>:root{--hero:url("src/art/hero.webp");--xiaolan:url("src/art/xiaolan.webp");--dawn:url("src/art/dawn.webp");--dawn2:url("src/art/dawn2.webp");--town:url("src/art/town.webp");--town2:url("src/art/town2.webp");--realm1:url("src/art/realm1.webp");--realm2:url("src/art/realm2.webp");--realm3:url("src/art/realm3.webp");--realm4:url("src/art/realm4.webp");--realm5:url("src/art/realm5.webp");}</style>
 <style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--gold:#f4d697;--light:#fff2ce;--jade:#9fe4cc;--dark:#102c30;--song:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;--hei:"PingFang SC","Microsoft YaHei",sans-serif;--pad:clamp(20px,3vw,64px);--top:max(3.7dvh,env(safe-area-inset-top));--x:0px;--y:0px;--l:1;--actor:min(71dvh,66vw);--ground:18.3dvh;--center:50%}
@@ -32,7 +32,8 @@ svg{display:block}button svg,button span{pointer-events:none}
 .restore{display:none;opacity:.55}.quiet .restore{display:grid}
 .quiet .hideable,.quiet .hideable *,.quiet .shadows{pointer-events:none!important;visibility:hidden!important;opacity:0!important}
 .quiet .guide{pointer-events:none}
-.signature{width:min(30vw,54dvh);position:absolute;left:22%;top:48.5%;transform:translate(-50%,-50%);text-align:center}
+.signature{display:flex;flex-direction:column;align-items:center;width:min(30vw,54dvh);position:absolute;left:22%;top:50%;transform:translate(-50%,-50%);text-align:center}
+.signature .brand{width:100%}
 /* The navy tile keeps the favicon legible on light tabs. The same paths
    sit directly over the landscape, navigation and dialogue headers. */
 .zizai-mark{display:block;width:100%;height:auto;aspect-ratio:1;filter:drop-shadow(0 1px 2px #06182d66)}
@@ -43,13 +44,14 @@ svg{display:block}button svg,button span{pointer-events:none}
 .letter{width:100%;aspect-ratio:2.6;position:relative;filter:drop-shadow(0 3px 2px #06130f5c) drop-shadow(0 0 18px #fdc75b29)}
 .ink{position:absolute;inset:0;background:linear-gradient(171deg,#f7d28e 2%,#fff8c9 33%,#ffd994 62%,#e8b96d 77%,#fbecc6 89%)}
 .chop{position:absolute;right:9%;top:18%;background:#a43826;color:#ffdda0;font-size:clamp(11px,min(1vw,1.9dvh),23px);line-height:1;padding:.24em .14em .18em;letter-spacing:.1em;writing-mode:vertical-rl;border-radius:2px;box-shadow:0 0 0 1px #b14933,inset 0 0 0 1px #ffe6b9ad;transform:rotate(4deg)}
-.roman{display:flex;justify-content:center;align-items:center;color:var(--gold);font:500 clamp(11px,min(1.08vw,2dvh),25px)/1.5 Georgia,"Times New Roman",serif;letter-spacing:.6em;padding-left:.6em;gap:.5em;margin-top:0}
+.roman{text-transform:uppercase;display:flex;justify-content:center;align-items:center;color:var(--gold);font:500 clamp(11px,min(1.08vw,2dvh),25px)/1.5 Georgia,"Times New Roman",serif;letter-spacing:.6em;padding-left:.6em;gap:.5em;margin-top:0}
 .roman i{position:relative;right:auto;top:auto;width:17%;margin:0 .6em 0 0}
 .roman i:last-child{transform:scaleX(-1);margin:0 0 0 .1em}
 .roman i:after,.wing:before,.wing:after{content:"";position:absolute;top:50%;right:0;width:.34em;height:.34em;background:#e9c786;transform:translate(50%,-50%) rotate(45deg)}
 .tag{margin:3.6dvh 0 0;font-size:clamp(16px,min(1.5vw,2.65dvh),30px);color:#ffefd2;letter-spacing:.33em;padding-left:.33em;font-weight:500;text-shadow:0 1px 7px #002226}
-.motto{font:600 clamp(19px,min(1.95vw,3.4dvh),38px)/1.4 var(--hei);white-space:nowrap;color:#fffcf5;letter-spacing:.055em;margin:1.8dvh 0 5.3dvh;padding-left:.55em;text-shadow:0 2px 10px #05191d,0 1px 2px #05191d}
+.motto{font:600 clamp(19px,min(1.95vw,3.4dvh),38px)/1.4 var(--hei);white-space:nowrap;color:#fffcf5;letter-spacing:.055em;margin:1.8dvh 0 0;padding-left:.55em;text-shadow:0 2px 10px #05191d,0 1px 2px #05191d}
 .motto strong{color:#ffda74;font-weight:750}
+.motto-en{margin:.26em 0 4.3dvh;font:italic clamp(14px,min(1.45vw,2.42dvh),26px)/1.3 Georgia,"Times New Roman",serif;letter-spacing:.035em;color:#ffedca;white-space:nowrap;text-shadow:0 1px 3px #041c22,0 2px 10px #041c22}
 .enter{width:64%;display:inline-grid;place-items:center;filter:drop-shadow(0 4px 13px #031f23) drop-shadow(0 0 12px #f0c8771c);font-size:clamp(18px,min(1.45vw,2.7dvh),30px);--facet:polygon(0 50%,5.2% 25%,5.2% 11%,10% 11%,12.1% 0,87.9% 0,90% 11%,94.8% 11%,94.8% 25%,100% 50%,94.8% 75%,94.8% 89%,90% 89%,87.9% 100%,12.1% 100%,10% 89%,5.2% 89%,5.2% 75%);line-height:1}
 .gilt,.gilt:before,.gilt:after{clip-path:var(--facet);background:linear-gradient(100deg,#ae793f,#ffedb0,#e3b36c,#ffefbf,#b78445);isolation:isolate}
 .gilt{width:100%;position:relative;letter-spacing:.4em;padding:.9em 0 .92em .4em;color:#273129;font-weight:700;text-shadow:0 1px 1px #fffcce;overflow:hidden}
@@ -199,11 +201,12 @@ button:active{filter:brightness(.93)}
  :root{--center:48%;--ground:17.8dvh;--actor:min(60dvh,99vw);--top:max(env(safe-area-inset-top),2.5dvh)}
  #sky{background-position:75% 45%}
  .shadows{background:linear-gradient(#042328de,#061f2499 12%,transparent 36%,transparent 60%,#08262975 75%,#071f22e6)}
- .signature{display:contents}
+ /* Keep both lines and the action together above the bottom safe area. */
+ #start .signature{inset:0;width:100%;transform:none;justify-content:flex-end;padding-bottom:max(7dvh,env(safe-area-inset-bottom) + 18px)}
  .signature .brand{position:absolute;top:max(7.5dvh,calc(var(--top) + 32px));left:50%;transform:translateX(-50%);width:min(64vw,32dvh);filter:drop-shadow(0 2px 15px #001416aa)}
  .signature .crest{width:clamp(34px,6.5dvh,21%);filter:drop-shadow(0 2px 7px #061823b3)}
  #start .tag{position:relative;width:max-content;left:50%;transform:translateX(-50%);letter-spacing:.2em;padding-left:.2em;font-size:clamp(13px,2dvh,24px);margin:1.1dvh 0 0;text-shadow:0 1px 4px #0d2828,0 1px 8px #0d2828}
- .enter{position:absolute;bottom:8.5%;left:50%;transform:translateX(-50%);width:min(65vw,max(154px,30dvh));font-size:clamp(16px,2.2dvh,26px)}
+ .enter{width:min(65vw,max(154px,30dvh));font-size:clamp(16px,2.2dvh,26px)}
  .credit{bottom:max(2.35dvh,env(safe-area-inset-bottom));left:0;width:100%;text-align:center;font-size:10px}
  .sections{width:91vw}
  .sections .thread{width:120%;left:-10%}
@@ -295,7 +298,8 @@ button:active{filter:brightness(.93)}
  .signature{width:min(34vw,56dvh)}
  .enter{font-size:14px;width:73%}
  .tag{font-size:13px;margin:3dvh 0 0}
- .motto{font-size:clamp(14px,4dvh,19px);margin:2dvh 0 4dvh}
+ .motto{font-size:clamp(14px,4dvh,19px);margin:2dvh 0 0}
+ .motto-en{font-size:clamp(12px,3.4dvh,15px);margin-bottom:3.5dvh}
  .roman{font-size:9px}
  .chop{font-size:8px}
  #play{background:linear-gradient(0deg,#051c20 0%,#0a292ed9 11%,transparent 26%)}
@@ -401,7 +405,6 @@ button.card{text-align:left}
  #content .bigNumber{font-size:21px}
 }
 
-.signature{top:46%}
 .saveSpot{position:absolute;bottom:max(3.25dvh,env(safe-area-inset-bottom));right:var(--pad);text-align:center}
 .saveSpot button{display:block;color:#ffebba;font:600 17px/1.55 var(--song);letter-spacing:.18em;padding:2px 6px;margin-left:auto}
 .saveSpot .icon{width:1.5em;height:1.5em;margin-right:.4em}
@@ -427,7 +430,6 @@ button.card{text-align:left}
 @media(max-aspect-ratio:1/1){
  .credit{display:none}
  .saveSpot{display:none}
- .enter{bottom:9%}
 }
 @media(max-width:850px){
  .saveSpot{display:none}
@@ -443,7 +445,6 @@ button.card{text-align:left}
 @media(max-height:570px) and (min-aspect-ratio:1/1){
  #currentQuest{width:216px;min-width:0;padding-right:2em}
  .saveSpot,.credit{display:none}
- .signature{top:45%}
 }
 body:not(.earth) #game[data-realm="1"] #river{background-image:var(--realm1,var(--town2))}
 body:not(.earth) #game[data-realm="2"] #river{background-image:var(--realm2,var(--town2))}
@@ -469,31 +470,37 @@ body:not(.earth) #game[data-realm="3"] .walker{filter:brightness(.86) drop-shado
  body:not(.earth) #game[data-realm="4"] #river{background-position:58% 76%}
 }
 
-/* One primary action on the title screen. Keep the logo, motto and button
-   centered together now that there is no additional row below them. */
-@media (aspect-ratio>1/1){
- body #game #start .signature{top:50%}
+#start .brand .roman{font-size:clamp(11px,4.8cqw,26px);letter-spacing:.38em;color:#ffedba;text-shadow:0 1px 4px #032128}
+@media (max-width:600px){
+ #start .brand .chop{right:-7%}
+}
+@media (aspect-ratio>1/1) and (max-aspect-ratio:13/10){
+ body:not(.arrived) .shadows{background:linear-gradient(90deg,#041c2859 38%,transparent 66%)}
 }
 @media (max-aspect-ratio:1/1){
- body #game #start .enter{bottom:max(7dvh,env(safe-area-inset-bottom) + 18px)}
- #start .brand .roman{font-size:clamp(10px,5.1cqw,20px);color:#ffedba;text-shadow:0 1px 4px #032128}
- #start .motto{position:absolute;bottom:max(16.4dvh,calc(env(safe-area-inset-bottom) + 78px));width:100%;margin:0;font-size:clamp(18px,min(5.7vw,3.3dvh),30px)}
- body:not(.arrived) .shadows{background:linear-gradient(#041729d6,rgba(4,27,43,.68) 28%,transparent 45%,transparent 62%,#051826a3 80%,#041828ea)}
+ #start .brand .roman{font-size:clamp(11px,5.7cqw,22px)}
+ #start .motto{margin:0;font-size:clamp(18px,min(5.7vw,3.3dvh),30px)}
+ #start .motto-en{font-size:clamp(14px,min(4.1vw,2.65dvh),24px);margin-bottom:2.8dvh}
+ body:not(.arrived) .shadows{background:linear-gradient(#041729d6,rgba(4,27,43,.68) 28%,transparent 45%,transparent 59%,#051826b0 78%,#041828ea)}
 }
 @media(max-height:500px) and (max-aspect-ratio:1/1){
+ body:not(.arrived) .shadows{background:linear-gradient(#041729d6,#041b2ba6 36%,#041b2b30 57%,#051826a8 73%,#041828ea)}
  #start .signature .brand{width:min(62vw,38dvh)}
  #start .brand .chop{display:none}
- #start .brand .roman{display:none}
  #start .tag{margin:0}
- #start .motto{font-size:16px;bottom:max(22dvh,calc(env(safe-area-inset-bottom) + 68px))}
+ #start .motto{font-size:16px}
 }
 @media(aspect-ratio>1/1) and (max-width:510px){
  #start .signature{left:28%;width:min(48vw,58dvh)}
  #start .tag{font-size:12px;letter-spacing:.12em;white-space:nowrap}
  #start .motto{font-size:14px;letter-spacing:.03em}
+ #start .motto-en{font-size:12px;letter-spacing:.01em}
  #start .enter{min-width:112px}
- #start .brand .roman{font-size:9px}
  #start .brand .chop{display:none}
+}
+@media(max-height:350px){
+ #start .motto-en{display:none}
+ #start .motto{margin-bottom:4dvh}
 }
 .retired-books{margin-top:1.5em;color:var(--muted);font-size:.9em}
 .retired-books>summary{cursor:pointer;padding:.65em 0}
@@ -3769,10 +3776,11 @@ body:not(.ki) #game #play .saveSpot{bottom:calc(5.8dvh + env(safe-area-inset-bot
 </svg>
 </div>
       <h1 class="letter" aria-label="自在极意"><span class="ink">自在极意</span><span class="chop" aria-hidden="true">修炼</span></h1>
-      <div class="roman" lang="en"><i></i>Life Unbound<i></i></div>
+      <div class="roman" lang="en"><i></i>Zenith<i></i></div>
       <div class="tag">AI 人生修炼系统</div>
     </div>
     <p class="motto">叮！这次，<strong>主角是你。</strong></p>
+    <p class="motto-en" lang="en">This time, you’re the hero.</p>
     <button id="enter" class="enter">
       <span class="wing"></span><span class="wing"></span>
       <span class="gilt"><span class="shine"></span>唤醒系统</span>
@@ -4756,6 +4764,9 @@ function tryAwakening(){
  const form=[...page.childNodes],title=$('#panelTitle'),previous=title.textContent;
  // Match the fictional scores in the CLI demo. Never run these actions against the active character.
  const titleLine='叮！这次，主角是你。';
+ const cards=window.demoCards();
+ const card=(profile,scene)=>'<p class="trialReward">'+profile.name+' · '+scene+'</p>'+
+  '<div class="trialStat">角色战力 <strong>'+profile.power.toFixed(2)+'</strong></div>';
  const tracks={
   '跑步':[
   [titleLine,
@@ -4783,7 +4794,7 @@ function tryAwakening(){
   ],
   '做产品':[
    [titleLine,
-    '<p class="trialReward">雷小米 · 新品发布会</p><p>讲稿第一行写着「我们升级了夜景算法」。第一排的爸妈面面相觑。</p>',
+    card(cards.pitch,'新品发布会')+'<p>「我们升级了夜景算法。」第一排的爸妈面面相觑。</p>',
     '宿主，你想让谁听懂这场发布会？','我想让爸妈也听懂！'],
    ['收到宿主愿望',
     '<p>新手任务 · 一句话发布会</p><p>不用技术词。只说一句话，讲清谁在什么场景能得到什么好处。</p>',
@@ -4797,7 +4808,7 @@ function tryAwakening(){
   ],
   '写歌':[
    [titleLine,
-    '<p class="trialReward">周董董 · 深夜录音棚</p><p>同一句副歌，连着唱还是中间停一拍？你试了半小时，越听越拿不准。</p>',
+    card(cards.song,'深夜录音棚')+'<p>同一句副歌，连着唱还是中间停一拍？</p>',
     '宿主，你希望听众离开录音棚时还记得什么？','我想写一首听一遍就会哼的歌！'],
    ['收到宿主愿望',
     '<p>新手任务 · 十秒副歌</p><p>录两版十秒原创副歌，第二版中间停一拍。找位朋友各听一遍，别告诉他区别。</p>',
@@ -11918,6 +11929,22 @@ window.Standing29=(()=>{
  }
  return {automatic,autoIndex,candidate,personal,skill,gates,attr,ranks,project,evaluate,attribute,wealth,round,display,gate,gap,labels,kinds,units,merge,threshold,line};
 })();
+
+;
+// Fictional independent skill domains only. No profile, evidence or save access.
+window.demoCards = function demoCards() {
+  const scoring = window.Standing29;
+  function project(name, ranks) {
+    const skills = Object.entries(ranks).map(([series, rank]) =>
+      ({lane:'S', series, rank, points:scoring.skill(rank)}));
+    return {name, ranks, power:scoring.display(scoring.project(skills))};
+  }
+  const pitch = project('雷小米', {产品策划:6, 公众演讲:5});
+  const song = project('周董董', {作曲:6, 演唱:6});
+  const upgraded = project(pitch.name, {...pitch.ranks, 公众演讲:6});
+  const gap = scoring.round(song.power - pitch.power);
+  return {pitch, song, upgraded, gap, tied:upgraded.power===song.power};
+};
 
 ;
 /* Reality ladder v2. Persist evidence, confirmed gates and cosmetic unlocks separately.

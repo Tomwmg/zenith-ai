@@ -7,9 +7,9 @@ const os = require('node:os');
 const {spawnSync} = require('node:child_process');
 
 const win = process.platform === 'win32';
-const script = win ? 'zizai.ps1' : 'zizai';
+const script = win ? 'zenith.ps1' : 'zenith';
 function fixture(t) {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'zizai 中文路径 '));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'zenith 中文路径 '));
   t.after(() => fs.rmSync(root, {recursive:true, force:true}));
   for (const dir of ['scripts','cli','tools']) fs.mkdirSync(path.join(root,dir));
   const entry = path.join(root,'scripts',script);
@@ -17,7 +17,7 @@ function fixture(t) {
   fs.writeFileSync(path.join(root,'cli','game.cjs'),
     "console.log(JSON.stringify({args:process.argv.slice(2),json:JSON.parse(require('node:fs').readFileSync(0,'utf8'))}))");
   fs.writeFileSync(path.join(root,'server.cjs'), "console.log(JSON.stringify(process.argv.slice(2)))");
-  const env = {...process.env,ZIZAI_OFFLINE:'1',ZIZAI_HOME:path.join(root,'private')};
+  const env = {...process.env,ZENITH_OFFLINE:'1',ZENITH_HOME:path.join(root,'private')};
   // A Node downloaded for the real project need not be on PATH during tests.
   const key = Object.keys(env).find(k => k.toUpperCase()==='PATH') || 'PATH';
   env[key] = path.dirname(process.execPath)+path.delimiter+env[key];
@@ -60,7 +60,7 @@ test('bootstrap fails closed offline, on a linked runtime or on a bad download',
   const linked=run(['awaken'],'',opts);
   assert.match(linked.stderr,/含链接/);
   fs.unlinkSync(cache);
-  const corrupt=run(['awaken'],'',{...opts,ZIZAI_OFFLINE:'0'});
+  const corrupt=run(['awaken'],'',{...opts,ZENITH_OFFLINE:'0'});
   assert.equal(corrupt.status,1);
   assert.match(corrupt.stderr,/下载包校验失败/);
   const [target]=fs.readdirSync(cache);
@@ -93,7 +93,7 @@ case "$(wc -l < "$ATTEMPTS" | tr -d ' ')" in
   3) test ! -f "$2" || exit 91; printf bad > "$2" ;;
 esac
 `,{mode:0o700});
-  const ret=run(['awaken'],'',{ATTEMPTS:marker,PATH:dir+':/usr/bin:/bin',ZIZAI_OFFLINE:'0'});
+  const ret=run(['awaken'],'',{ATTEMPTS:marker,PATH:dir+':/usr/bin:/bin',ZENITH_OFFLINE:'0'});
   if (/暂无自动下载包/.test(ret.stderr)) return;
   assert.equal(ret.status,1);
   assert.match(ret.stderr,/校验失败/);
