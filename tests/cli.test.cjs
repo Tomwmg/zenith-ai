@@ -30,13 +30,15 @@ function fixture(t) {
   return {tmp,home,file,options,run,raw};
 }
 
-test('awaken asks only the first three questions, then resumes the current task without writing', t => {
+test('awaken asks for one wish, then resumes the current task without writing', t => {
   const {home,run,raw} = fixture(t);
   const first = run(['awaken']);
   assert.equal(first.saved, false);
   assert.equal(first.data.state, 'new');
-  assert.match(first.data.message, /系统精灵小辰怡/);
-  assert.deepEqual(Object.keys(first.data.questions), ['nickname','goal','minutes']);
+  for (const phrase of ['系统精灵小辰怡','宿主','你想成为什么样的人']) {
+    assert.ok(first.data.message.includes(phrase));
+  }
+  assert.deepEqual(Object.keys(first.data.questions), ['wish']);
   assert.equal(run(['awaken','other'], '', false).code, 'INVALID_INPUT');
   assert.equal(fs.existsSync(home), false);
   let current = run(['init','--stdin'], {name:'小晴'});
@@ -60,7 +62,9 @@ test('awaken asks only the first three questions, then resumes the current task 
   save({kind:'note',text:'虚构的纪事内容'});
   const blank = resume();
   assert.equal(blank.main, null);
-  assert.deepEqual(Object.keys(blank.questions), ['goal','minutes']);
+  assert.deepEqual(Object.keys(blank.questions), ['wish']);
+  assert.equal(blank.power, 0);
+  assert.equal(blank.realm, '平平无奇普通人');
   const {id} = save({kind:'task',type:'主线',name:'练习自我介绍',action:'录音',criteria:'录 60 秒并回听'});
   assert.match(resume().questions.next, /接取/);
   save({kind:'accept',id});
@@ -73,6 +77,87 @@ test('awaken asks only the first three questions, then resumes the current task 
   assert.equal(pending.main.status, '待验收');
   assert.match(pending.questions.next, /验收/);
   assert.equal(pending.main.done, 1);
+});
+
+test('a confirmed first mission and its measured settlement are each atomic and reversible', t => {
+  const {run,raw} = fixture(t);
+  const fresh = run(['init','--stdin'], {name:'宿主'});
+  const empty = raw();
+  const mission = {
+    kind:'mission', confirmed:true, name:'跑出第一公里', goal:'我要成为世界上跑得最快的人',
+    action:'计时跑完 1000 米', criteria:'跑满 1000 米并报全程用时', benefit:'取得首个耐力成绩'
+  };
+  for (const change of [
+    {confirmed:false},
+    {name:'每周跑三次',criteria:'每周跑三次，每次报全程用时'},
+    {name:'连续游 800 米',action:'游泳',criteria:'在泳池连续游 800 米'}
+  ]) {
+    run(['save'], {base:fresh.base,op:{...mission,...change}}, false);
+    assert.equal(raw(), empty);
+  }
+  const draft = run(['preview'], {base:fresh.base,op:mission});
+  assert.equal(draft.saved, false);
+  assert.equal(draft.data.task.status, '进行中');
+  assert.equal(raw(), empty);
+  const accepted = run(['save'], {base:fresh.base,op:mission});
+  assert.equal(accepted.saved, true);
+  const {task,message} = accepted.data;
+  assert.ok(message.includes(mission.name));
+  assert.equal(task.goal, mission.goal);
+  assert.deepEqual([task.type,task.status,task.done,task.total], ['主线','进行中',0,1]);
+  assert.equal(run(['awaken']).data.main.id, task.id);
+
+  const undone = run(['undo'], {base:accepted.base});
+  assert.deepEqual(JSON.parse(raw()).cur, JSON.parse(empty).cur);
+  const {base} = run(['undo'], {base:undone.base});
+  const active = raw();
+  const settle = {
+    kind:'settle', id:task.id, confirmed:true, text:'我今天跑了1000米，用时4分32秒。',
+    itemId:'END-01', benefit:'达成', next:'下次测一次百米'
+  };
+  for (const op of [mission, {...settle,confirmed:false}, {...settle,text:'跑完了，忘了计时。'},
+    {...settle,itemId:'MEM-01'}]) {
+    run(['save'], {base,op}, false);
+    assert.equal(raw(), active);
+  }
+  const preview = run(['preview'], {base,op:settle});
+  assert.equal(preview.saved, false);
+  assert.equal(preview.data.gain, 38);
+  assert.equal(raw(), active);
+  const finished = run(['save'], {base,op:settle});
+  assert.equal(finished.saved, true);
+  const {before,after,gain} = finished.data;
+  assert.deepEqual([before.power,after.power,gain], [0,38,38]);
+  assert.match(finished.data.message, /38/);
+  assert.equal(run(['awaken']).data.power, after.power);
+  const [completed] = run(['view','tasks','--id',task.id]).data.tasks;
+  assert.deepEqual([completed.status,completed.done,completed.events.length], ['已完成',1,1]);
+  assert.equal(completed.events[0].text, settle.text);
+  assert.equal(completed.next, settle.next);
+  assert.equal(completed.result.benefit, '达成');
+  assert.deepEqual(finished.data.measurement.nextMark, {score:25,value:260,gap:12});
+  assert.notEqual(completed.result.goal, '达成');
+  const final = raw();
+  run(['save'], {base:finished.base,op:settle}, false);
+  assert.equal(raw(), final);
+  run(['undo'], {base:finished.base});
+  assert.deepEqual(JSON.parse(raw()).cur, JSON.parse(active).cur);
+});
+
+test('a creative mission can be completed without inventing a measurement or power gain', t => {
+  const {run} = fixture(t);
+  const {base} = run(['init']);
+  const accepted = run(['save'], {base,op:{
+    kind:'mission',confirmed:true,name:'拍第一场戏',goal:'拍出一部短片',
+    action:'用手机拍一场戏',criteria:'拍完 30 秒无对白镜头',benefit:'得到第一版素材'
+  }});
+  const result = run(['save'], {base:accepted.base,op:{
+    kind:'settle',confirmed:true,id:accepted.data.task.id,text:'拍了 30 秒无对白镜头，主角一直在看表。'
+  }});
+  assert.equal(result.saved, true);
+  assert.equal(result.data.task.status, '已完成');
+  assert.equal(result.data.gain, 0);
+  assert.equal(run(['status']).data.power, 0);
 });
 
 test('customization is previewable and reversible and resumes with the current task', t => {
@@ -153,9 +238,17 @@ test('customization rejects invalid values and keeps local pictures out of CLI r
   assert.equal(raw(), JSON.stringify(old));
 });
 
-test('both demos stay in memory, init creates a blank profile once, all panels are readable', t => {
+test('all demos stay in memory, init creates a blank profile once, all panels are readable', t => {
   const {home,run,raw} = fixture(t);
-  const trial = run(['demo']);
+  const race = run(['demo']);
+  assert.equal(race.demo, true);
+  assert.equal(race.saved, false);
+  assert.deepEqual([race.data.before.power,race.data.after.power,race.data.gain], [98.42,103.81,5.39]);
+  assert.deepEqual([race.data.before.attributes.END,race.data.after.attributes.END], [10,22]);
+  for (const phrase of ['跑出第一公里','98.42','103.81','5.39','初入江湖小菜鸟']) {
+    assert.ok(race.data.message.includes(phrase), phrase);
+  }
+  const trial = run(['demo','speech']);
   assert.equal(trial.demo, true);
   assert.match(trial.data.task, /60 秒自我介绍/);
   assert.equal(trial.data.actions.length, 1);
@@ -185,7 +278,8 @@ test('both demos stay in memory, init creates a blank profile once, all panels a
   }
   assert.equal(run(['view','profile','--field','vision']).data.profile.vision, '');
   run(['view','tasks','--limit','0'], '', false);
-  assert.deepEqual(run(['demo']), trial);
+  assert.deepEqual(run(['demo']), race);
+  assert.deepEqual(run(['demo','speech']), trial);
   assert.deepEqual(run(['demo','swim']), swim);
   assert.equal(raw(), before);
 });
@@ -287,6 +381,7 @@ test('malformed files, links and locks cannot silently overwrite a save', t => {
   run(['init'], '', false);
   assert.equal(run(['awaken'], '', false).code, 'STORE_ERROR');
   assert.equal(run(['demo']).saved, false);
+  assert.equal(run(['demo','speech']).saved, false);
   assert.equal(run(['demo','swim']).saved, false);
   assert.equal(raw(), 'broken');
   if (process.platform !== 'win32') {

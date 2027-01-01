@@ -123,11 +123,11 @@ let intakeData={};
 function intake(seed=null,more=false,reviewed=false){
  if(window.zizaiLocal&&personal){openPanel('档案');notice('本项目已有共享档案。请继续修炼或使用另一份项目目录。');return}
  const x={...seed},canResume=!seed&&Object.values(intakeData).some(Boolean);
- page.innerHTML='<div class="heroBand"><span class="petFace"></span><div><h3>你好，我是小辰怡</h3><p>你最想练好什么？<br><button type="button" class="act chosen" id="firstTry">体验觉醒</button></p></div></div>'+
+ page.innerHTML='<div class="heroBand"><span class="petFace"></span><div><h3>叮！我是小辰怡</h3><p>宿主，你想成为什么样的人？<br><button type="button" class="act chosen" id="firstTry">体验觉醒</button></p></div></div>'+
  '<p>'+(window.zizaiLocal?'这里是离线规则助手，和打开此项目的 AI 共用本机档案，对话各自保留。':'想让 AI 陪你修炼？用 Codex 或 Claude Code 打开项目文件夹，告诉它「小辰怡，读完项目，唤醒我的人生修炼系统」。')+'</p>'+
  '<p class="muted">'+(window.zizaiLocal?'':'网页里是离线规则助手。进度只存当前浏览器，与 AI 项目档案独立。')+'填个昵称就能开始。</p>'+
  (canResume?'<div class="actions"><button class="act" id="intakeRestore">继续本次未提交草稿</button><button class="act" id="intakeForget">丢弃草稿</button></div>':'')+
- '<form id="intake" class="stack">'+field('name','怎么称呼你',x.name,'名字或昵称',20)+field('vision','此刻，最想改变什么？',x.vision,'选填 · 写下你自己的目标',380)+
+ '<form id="intake" class="stack">'+field('name','怎么称呼你',x.name,'名字或昵称',20)+field('vision','你的第一个愿望',x.vision,'选填 · 我想成为……',380)+
  '<details '+(more?'open':'')+'><summary>更多资料 · 可以以后再补</summary><div class="stack">'+field('material','自由粘贴',x.material,'自述、经历、旧资料单等。只保留你愿意留下的内容。',18000,true)+field('week','典型一周的可用时间',x.week,'能稳定留给自己的时段',1000)+
  profileFields.filter(([k])=>!['vision','material'].includes(k)).map(([k,t,ph])=>field(k,t,x[k],ph,3000,true)).join('')+'<button class="act" type="button" id="loadIntake">导入旧资料单</button></div></details>'+
  (reviewed?'<label><input id="extractAgain" type="checkbox">重新从材料补全空白项</label>':'')+
@@ -363,21 +363,41 @@ function archivedData(items,stamps){
 function tryAwakening(){
  if($('#intake').dataset.busy)return;
  const form=[...page.childNodes],title=$('#panelTitle'),previous=title.textContent;
+ // Match the fictional scores in the CLI demo. Never run these actions against the active character.
  const steps=[
-  ['系统已觉醒','小辰怡问「你最想练好什么？今晚有多少时间？」','我说「我想在上百人面前也能自信地表达，可一紧张就说得特别快。今晚只有 10 分钟。」','看我的第一条主线'],
-  ['第一条主线 · 开口表达','录一段 60 秒的自我介绍，回听一遍，找出一处可以改进的地方。','今晚只做这一步。录完后，告诉小辰怡你听到了什么。','看看练习后的变化'],
-  ['回看 · 第一次开口','我说「第一遍太快，连名字都听不清。重录时，我说完名字停了一秒，这次听清了。」','小辰怡说「今天的练习完成了。下次开会，也停这一秒。会后问问同事，开头听清了吗？」']
+  ['叮！系统已觉醒',
+   '<p>第一境 · 平平无奇普通人</p>'+
+   '<div class="trialStat">战力 <strong>98.42</strong><span>离突破还差 1.58</span></div>'+
+   '<progress value="98.42" max="100" aria-label="距第二境的战力进度"></progress>'+
+   '<p class="muted">已测 · 一分钟记住 20 位数字，舒尔特方格 24 秒</p>',
+   '宿主，你想成为什么样的人？','我要成为世界上跑得最快的人！'],
+  ['叮！收到宿主愿望',
+   '<p>新手任务 · 跑出第一公里</p>'+
+   '<div class="trialStat">计时跑 <strong>1000</strong> 米</div>'+
+   '<p>找块安全的场地，按舒服的节奏跑完全程，回来告诉我用时。</p>'+
+   '<p class="trialReward">奖励 · 解锁耐力实测，按成绩结算战力。</p>',
+   '以博尔特的百米 <span>9 秒 58</span> 为目标！先测耐力，再测百米。宿主，接吗？','接！'],
+  ['叮！主线已接取',
+   '<p>冲过终点，你按下了秒表。</p>'+
+   '<div class="trialStat"><strong>04:32</strong><span>1000 米 · 全程用时</span></div>'+
+   '<progress value="1000" max="1000" aria-label="已跑完全程"></progress>',
+   '宿主，第一公里跑了多久？','跑完了，4 分 32 秒！'],
+  ['叮！恭喜宿主突破',
+   '<p>「跑出第一公里」完成 · <span>耐力 10 → 22</span></p>'+
+   '<div class="trialStat">战力 98.42 → <strong>103.81</strong><span>+5.39</span></div>'+
+   '<p class="trialReward">第二境 · 初入江湖小菜鸟</p>',
+   '下一关，测一次百米。看看你和 <span>9 秒 58</span> 还差多少！']
  ];
  function show(step){
-  const [heading,first,second,next]=steps[step];
+  const [heading,body,line,next]=steps[step];
   title.textContent='体验觉醒';
   page.innerHTML='<section class="stack" id="awakening">'+
-   '<div class="heroBand"><span class="petFace"></span><div><h3>'+heading+'</h3><p>AI 对话示例 · '+(step+1)+' / 3 · 不写入档案</p></div></div>'+
-   '<section class="card stack" role="status"><p>'+first+'</p><p>'+second+'</p></section>'+
-   (next?'':'<p>用 Codex 或 Claude Code 打开项目文件夹，把愿望和时间换成你的。</p>'+
-    '<p class="card">小辰怡，请读这个项目，唤醒我的人生修炼系统。我想练好当众表达，今晚有 10 分钟。先给我一条主线，等我确认再记录。</p>')+
-   '<div class="actions">'+(next?'<button class="act chosen" id="trialNext">'+next+'</button>':'')+
-   '<button class="act" id="trialExit">建立我的档案</button></div>'+
+   '<div class="heroBand"><span class="petFace"></span><div><h3>'+heading+'</h3><p>虚构演示 · '+(step+1)+'/'+steps.length+' · 不写入档案</p></div></div>'+
+   '<section class="card" role="status">'+body+'</section>'+
+   '<p class="trialLine"><b>小辰怡</b>　'+line+'</p>'+
+   (next?'<button class="act chosen" id="trialNext">'+next+'</button>':
+    '<p>轮到你了。用 Codex 或 Claude Code 打开项目，告诉它「小辰怡，唤醒我的人生修炼系统。我想……」</p>')+
+   '<button class="act'+(next?'':' chosen')+'" id="trialExit">'+(next?'跳过演示，去建档':'建立我的档案')+'</button>'+
    '<p class="muted">'+(window.zizaiLocal?'在此建档后，网页离线规则助手与本项目的 AI 共用本机档案。':'这里是离线规则助手。浏览器档案与 AI 项目档案独立。')+'</p></section>';
   if(next)$('#trialNext').onclick=()=>show(step+1);
   $('#trialExit').onclick=()=>{

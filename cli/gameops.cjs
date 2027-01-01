@@ -66,7 +66,7 @@ function operate(cur,op){
  if(k==='status'){
   allow();
   const p=Rank.power(s),main=q.main(s);
-  return done({name:s.name,today:today(),realm:p.live?e.Forms.title(p.live.index):'待评定',power:p.value,
+  return done({name:s.name,today:today(),realm:p.live?e.Forms.title(p.live.index):'待评定',realmLevel:p.live?p.live.index+1:null,power:p.value,
    title:s.titles.find(t=>t.id===s.equipped)?.name||null,attributes:attributes(),skillPoints:base.points(s),
    main:taskBrief(main),taskCount:s.tasks.length,achievements:e.Honor.eligible(s).count})
  }

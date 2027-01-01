@@ -4,7 +4,7 @@
 
 ## 运行环境
 
-macOS、Linux 使用 `sh scripts/zizai`，Windows PowerShell 将相同参数交给 `.\scripts\zizai.ps1`。Windows 输入使用 PowerShell 对象转成 JSON 后通过管道传给脚本，例如 `@{name='小舟'} | ConvertTo-Json -Compress | .\scripts\zizai.ps1 init --stdin`。多层对象用 `ConvertTo-Json -Depth 12 -Compress`。仅在确认后才执行写入。
+macOS、Linux 使用 `sh scripts/zizai`，Windows PowerShell 将相同参数交给 `.\scripts\zizai.ps1`。Windows 输入使用 PowerShell 对象转成 JSON 后通过管道传给脚本，例如 `@{name='宿主'} | ConvertTo-Json -Compress | .\scripts\zizai.ps1 init --stdin`。多层对象用 `ConvertTo-Json -Depth 12 -Compress`。仅在确认后才执行写入。
 
 脚本复用 PATH 上可执行的 Node.js 22 或更新版本。否则先检查 .runtime 下的本地缓存，缺少时获取固定版本的官方便携版。校验值随脚本入库。未通过校验就停止。只缓存 Node 可执行文件，不需要安装 npm，不修改 PATH。以 `sh scripts/zizai node --version` 检查生效版本。Windows 对应 `.\scripts\zizai.ps1 node --version`。
 
@@ -14,22 +14,42 @@ macOS、Linux 使用 `sh scripts/zizai`，Windows PowerShell 将相同参数交�
 
 ## 先选入口
 
-在项目根目录运行命令。统一用下方入口，无需用户预先安装 Node.js 或 npm。只想体验时运行 `sh scripts/zizai demo`，会在内存演示一次自我介绍任务，从拟定到行动，再读回 1/1 待验收。旧的分段泳程示例用 `sh scripts/zizai demo swim`。两例均不读写个人档。命令清单见 `sh scripts/zizai help`。
+要唤醒或继续，运行只读的 `sh scripts/zizai awaken`。`data.state=new` 时尚未建档，按 [AI 对话指引](../AGENTS.md#第一次觉醒) 先听愿望。`resume` 时从 `data.main` 接续，按需用 `view tasks --id 编号 --limit 2` 读回行动或复盘。意外错误要先解决，不能按无档处理。`status` 对空档另有 `NO_SAVE` 标识。
 
-用户要唤醒或继续时运行 `sh scripts/zizai awaken`，这是只读命令。返回 `data.state=new` 时，按下节引导。返回 `resume` 时按 `data.main` 接续，用 `view tasks --id` 按需回读行动。意外错误要先解决，不能按无档处理。`status` 对空档另有 `NO_SAVE` 标识。
+仅体验时直接运行 `sh scripts/zizai demo`，读回 `data.message`。虚构档已有记忆和感知成绩，计时跑后按正式规则结算。另有 `demo speech` 和 `demo swim`。三种示例都不读写本人档案。命令清单见 `sh scripts/zizai help`。
+
+### 接取和结算
+
+先说明保存范围。个人档在本机以明文保存，外部 AI 可能收到命令输出。按本人同意的范围行动。下列数字仅演示输入格式，不作为默认数据。
+
+1. 空档且本人确认建档后，用 `sh scripts/zizai init --stdin`，通过标准输入传 `{"name":"宿主"}` 或用户选的昵称。确认返回 `ok` 和 `saved`，回读 `status`。已建档就沿用。用户要先测时见下节。
+2. 每个操作都走 `sh scripts/zizai preview`，再用相同请求走 `sh scripts/zizai save`。标准输入是 `{"base":"刚读取的版本","op":{…}}`。只在 `ok=true` 且 `saved=true` 时确认已保存。每次写入后回读 `view tasks --id 任务编号 --limit 2` 和 `status`，以最新 `base` 继续。冲突先重读，不盲目重试。
+3. 明确同意保存并接取**一次性普通主线**时用 `mission`，同时写入任务和接取事件，从正式保存结果读回 `data.task.id`（预演编号无效）、进行中 0/1。必填愿望、任务名、动作、验收标准、具体收益。已有候选用 `accept`，别重新创建。仅保存草案、周期任务、泳程和多次任务按[任务与训练](#任务与训练)分步操作。
+
+```json
+{"kind":"mission","confirmed":true,"goal":"成为世界上跑得最快的人","name":"跑出第一公里","action":"在熟悉的跑道上计时跑 1000 米","criteria":"跑完 1000 米并报全程用时","benefit":"取得第一份耐力成绩，按实测重算战力"}
+```
+
+4. `settle` 只用于本人今天实际达标，且确认过本次记录、验收及相应测评的一次性普通主线。`confirmed` 表示已核对这些条件。AI 先核对约定和回报，程序不判定自由文本是否属实。`text` 必须是本人报告的事实，可以据上下文补全明确的项目和单位。允许给出下一关建议 `next`，不会自动接取。要同时记录一项实测才传 `itemId`，如千米跑 `END-01`。先核对测法、项目、数值和预演。实测回执见 `data.measurement`，日常计时跑可按 `nextMark` 说明距离下一档还差多少。只有约定的收益也已确认时才传 `benefit`，例如只约定获得首份实测成绩，预演核对分数后可以判为「达成」。尚无依据时省略。**非测评任务省略 itemId**，如交出三句小说开头后，按承诺给读者反馈。
+
+```json
+{"kind":"settle","id":"实际任务编号","confirmed":true,"text":"我今天跑了1000米，用时4分32秒。","itemId":"END-01","benefit":"达成","next":"测一次百米，记录自己的速度起点。"}
+```
+
+5. 结算一次写入行动、可选实测和验收。任一步失败，整笔不保存。`data.message`、`before`、`after`、`gain` 来自真实档案，按回读结果报告。只通过这项任务，长远愿望还在观察。首次赋分代表测出了起点。若只是练习、成绩不完整、网页已录入、已有达标行动或仅获准部分操作，按下方分步流程办理，不能强行结算或重复录入。`undo` 按整次保存撤销，独立建档仍保留。
 
 ### 首次测评
 
-1. 先问昵称和测评意愿。想先定目标可以跳过测评。说明存档在本机以明文保存，外部 AI 可能收到命令输出。本人确认后按下节第一步建档，已有档案直接沿用。初始值只表示统一起点。
-2. 有实际成绩时，先按[测评与日常记录](#测评与日常记录)核对测法和是否同意记录，再预演、保存。用户选择打开共享面板时执行 `sh scripts/zizai panel`。按 [README 的操作步骤](../README.md#轮到你了) 做记忆或感知测评。每项做完先在结果页选「拓展考核」并确认记录。只想保留练习时保留「仅训练」。网页已存的成绩直接回读，切勿重复录入。
-3. 用 `status` 和 `view power` 报告当前战力、境界、已测项目与下一境缺口。不要用示例数字、未测项目或个人推断赋分。此时再问目标和时间。拟主线后按本人的决定保存、接取。成绩变化、主线计次和验收分开确认。
+用户想先了解战力时用这一节。已有成绩按[测评与日常记录](#测评与日常记录)核对测法、获得同意后试算和保存。要在线测就打开 `sh scripts/zizai panel`，在八维图选「记忆 → 1 分钟记数字」或「感知 → 5×5 舒尔特方格」，点「开始在线测评」。结果页默认「仅训练」，确认要用作评定时改为「拓展考核」再确认记录。面板已存就直接读回，不重复录入。
+
+用 `status` 和 `view power` 报告战力、境界与下一境缺口。示例档在 1 分钟内连续默对 20 位数字，方格三轮含罚时中位数 24 秒，起跑前战力 98.42。新档从 0 开始，未测项目不能代填。用户已经说了目标就直接给第一关。
 
 ### 首次写入示例
 
-以下为虚构对话的操作顺序，真实使用时替换为本人同意的内容。不要直接把下方整段当成用户授权或一次请求。每步都在同一项目、同一存档环境执行。
+以下演示分步保存、接取、再记行动的操作顺序，真实使用时替换为本人同意的内容。不要直接把下方整段当成用户授权或一次请求。每步都在同一项目、同一存档环境执行。
 
-1. 仅在空档且明确同意建档后执行 `sh scripts/zizai init --stdin`，标准输入为 `{"name":"小舟"}`。仅接收昵称。确认 `ok` 与 `saved`，读回 `status`。
-2. 同意保存主线后，将下列第一条操作放入 `op`，与刚读取的 `base` 一同传给 `preview`，确认无误再传给 `save`。从保存结果 `data.task.id` 取得实际任务编号。草案保存不等于接取。
+1. 仅在空档且明确同意建档后执行 `sh scripts/zizai init --stdin`，标准输入为 `{"name":"宿主"}`。仅接收昵称。确认 `ok` 与 `saved`，读回 `status`。
+2. 同意保存主线后，将下列第一条操作放入 `op`，与刚读取的 `base` 一同传给 `preview`，确认无误再传给 `save`。从正式保存结果 `data.task.id` 取得实际任务编号。草案保存不等于接取。
 3. 已同意接取时，先用 `view tasks --id` 读回这条任务，再用返回的新版 `base` 和第二条操作预演、保存及回读。进度应为 0/1。
 4. 本人实际报告完成并要求记录后，再按同样步骤使用第三条操作。达标时进度为 1/1，待验收。只录了音而未回听时应按真实描述、`valid:false` 记录练习。切勿预填虚构成果。
 5. 新对话在同一目录运行 `awaken`，再用已返回的任务编号回读 `view tasks --id`。可以从最近一次行动里的具体难点开始核对，不自行验收。
@@ -148,7 +168,7 @@ JSON
 
 - `preview` 在内存中试算，不提交。实际更新用 `sh scripts/zizai save`，请求格式相同。写入支持 2.0 及以上个人档。
 - 以顶层 `ok` 和 `saved` 确认结果。`data.changed` 在预览中也可能为真。重复或证据不足时检查返回消息。冲突后重读、查重，再决定是否提交。
-- 保存后回读相应面板，说明变化和新 `rev`。下一次操作要取最新 `base`。撤销前核对最近一笔，按用户意图给 `sh scripts/zizai undo` 传 `{"base":"当前版本标识"}`。只能切换相邻两版。
+- 保存后回读相应面板，说明变化。版本号留给工具使用。下一次操作要取最新 `base`。撤销前核对最近一笔，按用户意图给 `sh scripts/zizai undo` 传 `{"base":"当前版本标识"}`。只能切换相邻两版。
 - 支持 `date` 的操作用本机日期 `YYYY-MM-DD`，不晚于今天，省略即今天。补记「前天」等要先按 `status` 的 `today` 换算。测评日期写在 `test.text` 里。
 
 ### 测评与日常记录

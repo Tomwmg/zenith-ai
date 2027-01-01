@@ -2,12 +2,14 @@
 'use strict';
 
 const {randomBytes} = require('node:crypto');
-const {createCharacter, operate, preferences} = require('./gameops.cjs');
+const {createCharacter, operate} = require('./gameops.cjs');
+const {awaken, journey, demoRun} = require('./awakening.cjs');
 const {readBook, commitBook, StoreError} = require('./store.cjs');
 
 const help = `自在极意 · 人生修炼系统
-  node cli/game.cjs awaken           唤醒系统精灵，首次了解目标，回来时接续主线，只读
-  node cli/game.cjs demo             体验虚构的自我介绍主线，不读写存档
+  node cli/game.cjs awaken           唤醒系统精灵，首次许愿，回来时接续主线，只读
+  node cli/game.cjs demo             体验从许愿、接取到突破境界的第一公里，不读写存档
+  node cli/game.cjs demo speech      体验虚构的自我介绍主线，不读写存档
   node cli/game.cjs demo swim        体验虚构的泳程任务，不读写存档
   node cli/game.cjs init [昵称]       建立个人档，默认昵称为「行者」
   node cli/game.cjs init --stdin      从标准输入读取 {"name":"行者"}
@@ -15,7 +17,7 @@ const help = `自在极意 · 人生修炼系统
   node cli/game.cjs view custom      查看昵称、角色、界面和精灵偏好，以及可选形象
   node cli/game.cjs view 面板         可加 --limit 5、--id 编号、--field 字段
   node cli/game.cjs preview          试算，不写入
-  node cli/game.cjs save             写入一项操作
+  node cli/game.cjs save             写入一项操作，mission 接取主线，settle 按约定结算
   node cli/game.cjs undo             在相邻的两个版本间切换
 
 面板可选 tasks、diary、power、challenges、abilities、achievements、
@@ -66,34 +68,8 @@ const version = () => randomBytes(16).toString('hex');
 const meta = b => ({base:b.stamp, rev:b.cur.rev});
 const status = cur => operate(cur, {kind:'status'}).result;
 
-function awaken(book) {
-  const goal = '你现在最想改变的一件事是什么？';
-  const minutes = '今天能留出几分钟？';
-  const {custom,appearanceMode} = preferences(book?.cur);
-  if (!book) return {saved:false, data:{
-    state:'new', custom, message:'叮！我是你的系统精灵' + custom.spirit + '。我们从你今天能做的一小步开始。',
-    questions:{nickname:'我怎么称呼你？用昵称就好。', goal, minutes}
-  }};
-  const {name,main} = status(book.cur);
-  const next = {
-    '待接取':'要先核对一下标准，再决定是否接取吗？',
-    '进行中':'上次之后，你实际做了什么？',
-    '待验收':'行动次数够了，想一起核对结果、验收任务吗？',
-    '已暂停':'现在适合恢复这项任务吗？',
-    '已到期':'要补记期限内做过的事，还是调整计划？',
-    '已完成':'这次有什么收获？下一步你想做什么？',
-    '本期完成':'这一期有什么想保留到下次的经验？'
-  };
-  const message = '欢迎回来，' + name + '！我是' + custom.spirit + '。' +
-    (main ? '上次的' + main.type + '「' + main.name + '」' + main.status + '，进度 ' + main.done + '/' + main.total + '。' : '');
-  return {...meta(book), saved:false, data:{
-    state:'resume', name, main, message, custom, appearanceMode,
-    questions:main ? {next:next[main.status] || '接下来想怎么安排？'} : {goal,minutes}
-  }};
-}
-
 function demo(swim) {
-  let cur = createCharacter('小舟');
+  let cur = createCharacter('宿主');
   function step(op) {
     const result = operate(cur, op);
     cur = result.next;
@@ -126,7 +102,8 @@ function demo(swim) {
 }
 async function main(command, args) {
   if (command === 'demo') {
-    requireInput(!args.length || (args.length === 1 && args[0] === 'swim'), '请使用 demo 或 demo swim。');
+    if (!args.length) return demoRun();
+    requireInput(args.length === 1 && ['swim','speech'].includes(args[0]), '请使用 demo、demo speech 或 demo swim。');
     return demo(args[0] === 'swim');
   }
   requireInput(['awaken','init','status','view','preview','save','undo'].includes(command), '未知命令，请查看 help。');
@@ -167,7 +144,7 @@ async function main(command, args) {
     data = status(next);
   } else {
     requireInput(typeof q.op?.kind === 'string' && !['view','status'].includes(q.op.kind), '请提供有效的更新操作。');
-    const result = operate(b.cur, q.op);
+    const result = journey(b.cur, q.op, command === 'preview');
     next = result.next;
     data = result.result;
   }
