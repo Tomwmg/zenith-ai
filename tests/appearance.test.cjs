@@ -43,3 +43,22 @@ test('personal images stay out of exports and require a paired panel and current
   assert.deepEqual((await (await post(read)).json()).art,{});
   assert.equal(raw(),initial);
 });
+
+test('launcher, panel and standalone page use the README mark and the same awakening line',()=>{
+  const {build}=require('../scripts/build.cjs');
+  const read=file=>fs.readFileSync(path.join(__dirname,'..',file),'utf8');
+  const emblem=read('src/art/emblem.svg');
+  // The avatar and the smaller icon have different margins and backgrounds.
+  const artwork=svg=>svg.match(/<g [^>]+>.*?<\/g>/gs);
+  const paths=artwork(read('docs/zizai-mark.svg'));
+  assert.ok(paths?.length);
+  assert.deepEqual(artwork(emblem),paths);
+  for(const mode of [{},{connected:true},{inline:true}]){
+    const html=build(mode);
+    const favicon=html.match(/<link rel="icon" href="data:image\/svg\+xml;base64,([^"]+)"/);
+    assert.equal(Buffer.from(favicon[1],'base64').toString(),emblem);
+    assert.ok(html.includes(emblem));
+    const intro=html.match(/<p class="motto">(.+?)<\/p>/)[1].replace(/<[^>]*>/g,'');
+    assert.equal(intro,'叮！这次，主角是你。');
+  }
+});

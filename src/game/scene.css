@@ -25,7 +25,6 @@
  .credit{display:none}
  .saveSpot{display:none}
  .enter{bottom:9%}
- .tag{bottom:19.6%}
 }
 @media(max-width:850px){
  .saveSpot{display:none}
@@ -42,10 +41,6 @@
  #currentQuest{width:216px;min-width:0;padding-right:2em}
  .saveSpot,.credit{display:none}
  .signature{top:45%}
-}
-@media(max-height:650px) and (max-aspect-ratio:1/1){
- .tag{bottom:20.7%}
- .enter{bottom:10%}
 }
 body:not(.earth) #game[data-realm="1"] #river{background-image:var(--realm1,var(--town2))}
 body:not(.earth) #game[data-realm="2"] #river{background-image:var(--realm2,var(--town2))}
@@ -78,7 +73,24 @@ body:not(.earth) #game[data-realm="3"] .walker{filter:brightness(.86) drop-shado
 }
 @media (max-aspect-ratio:1/1){
  body #game #start .enter{bottom:max(7dvh,env(safe-area-inset-bottom) + 18px)}
- body #game #start .tag{bottom:max(17dvh,env(safe-area-inset-bottom) + 82px)}
+ #start .brand .roman{font-size:clamp(10px,5.1cqw,20px);color:#ffedba;text-shadow:0 1px 4px #032128}
+ #start .motto{position:absolute;bottom:max(16.4dvh,calc(env(safe-area-inset-bottom) + 78px));width:100%;margin:0;font-size:clamp(18px,min(5.7vw,3.3dvh),30px)}
+ body:not(.arrived) .shadows{background:linear-gradient(#041729d6,rgba(4,27,43,.68) 28%,transparent 45%,transparent 62%,#051826a3 80%,#041828ea)}
+}
+@media(max-height:500px) and (max-aspect-ratio:1/1){
+ #start .signature .brand{width:min(62vw,38dvh)}
+ #start .brand .chop{display:none}
+ #start .brand .roman{display:none}
+ #start .tag{margin:0}
+ #start .motto{font-size:16px;bottom:max(22dvh,calc(env(safe-area-inset-bottom) + 68px))}
+}
+@media(aspect-ratio>1/1) and (max-width:510px){
+ #start .signature{left:28%;width:min(48vw,58dvh)}
+ #start .tag{font-size:12px;letter-spacing:.12em;white-space:nowrap}
+ #start .motto{font-size:14px;letter-spacing:.03em}
+ #start .enter{min-width:112px}
+ #start .brand .roman{font-size:9px}
+ #start .brand .chop{display:none}
 }
 .retired-books{margin-top:1.5em;color:var(--muted);font-size:.9em}
 .retired-books>summary{cursor:pointer;padding:.65em 0}

@@ -1,9 +1,9 @@
-/* 山日纹和标题共用同一字号基准。 */
+/* The wordmark scales with its container in both the gallery and the opening scene. */
 body:not(.ki) .brand{container-type:inline-size}
 body:not(.ki) .letter{display:grid;place-items:center}
 body:not(.ki) .letter .ink{position:static;mask:none;-webkit-mask:none;white-space:nowrap;font:900 23cqw/1.19 STKaiti,KaiTi,var(--song);letter-spacing:.02em;transform:skewX(-7deg);background-clip:text;-webkit-background-clip:text;color:transparent}
 body:not(.ki) .letter .chop{right:-5%;top:25%;bottom:auto}
-body:not(.ki) .roman{font-size:4.1cqw;letter-spacing:.28em;white-space:nowrap}
+body:not(.ki) .roman{font-size:4.1cqw;letter-spacing:.24em;white-space:nowrap;text-transform:uppercase}
 body #overlay #content .form-line{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}
 body #overlay #content [data-transform]{display:flex;gap:6px;align-items:center;min-height:34px;padding:4px 13px;font:700 14px/1.46 var(--hei);background:linear-gradient(#fce7ab,#dfb477);border:1px solid #f5d79e;color:#163331;box-shadow:0 2px #0b2625}
 body #overlay #content [data-transform]:is(:focus-visible,:hover){background:#fff0ac}

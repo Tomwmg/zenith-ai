@@ -11,7 +11,7 @@ const wish = '宿主，你想成为什么样的人？';
 function awaken(book) {
   const {custom,appearanceMode} = preferences(book?.cur);
   if (!book) return {saved:false, data:{
-    state:'new', custom, message:'叮！人生修炼系统已觉醒。我是你的系统精灵' + custom.spirit + '。\n' + wish,
+    state:'new', custom, message:'叮！这次，主角是你。\n我是你的系统精灵' + custom.spirit + '。' + wish,
     questions:{wish}
   }};
   const s = status(book.cur);
@@ -138,7 +138,7 @@ function demoRun() {
     '【虚构演示 · 已完成两项测评，不读写个人档】',
     awaken(null).data.message,
     '我：我要'+goal+'！',
-    '叮！收到宿主愿望。当前战力 '+s.power+'，'+realm(s)+'。百米成绩未知。',
+    '收到宿主愿望。当前战力 '+s.power+'，'+realm(s)+'。百米成绩未知。',
     '修炼路线 · 测耐力 → 测百米 → 练起跑',
     '【新手任务】'+task.name+' · '+task.next+'。回来告诉我用了多久。',
     '【奖励】'+task.benefit+'。宿主，是否接取？',
@@ -149,4 +149,61 @@ function demoRun() {
   ].join('\n');
   return {demo:true,saved:false,data:{task:task.name,before:end.before,after:end.after,gain:end.gain,message}};
 }
-module.exports = {awaken,journey,demoRun};
+
+const creativeExamples = {
+  pitch:{
+    name:'雷小米',
+    mission:{
+      name:'一句话发布会',goal:'我想让爸妈也能听懂我的新品发布会',
+      action:'把发布会开场白改成一句家常话。',
+      criteria:'只用一句话，说清谁在什么场景能得到什么好处，不用技术词。',
+      benefit:'拿到一句能直接讲给家人听的开场白'
+    },
+    exchange:['雷小米：初稿是「我们升级了夜景算法」。','小辰怡：要是今天过生日，你会怎么跟妈妈说？'],
+    report:'妈，吹蜡烛的时候不用开灯，我也能拍清你笑的样子。',
+    feedback:'从夜景算法变成了妈妈吹蜡烛时的笑脸。这回我能想象那张照片了。',
+    next:'请一个没听过介绍的人复述这句话，听听他记住了什么。'
+  },
+  song:{
+    name:'周董董',
+    mission:{
+      name:'十秒副歌',goal:'我想写一首让人听一遍就会哼的歌',
+      action:'自己录两版原创副歌，每版十秒，找一位朋友盲听。',
+      criteria:'每版只听一遍，记下朋友能哼回哪一版、哪一处。',
+      benefit:'找到这位听众听一遍就记住的地方'
+    },
+    exchange:['周董董：两版都录好了，第二版中间停了一拍。','小辰怡：先别告诉朋友改了哪儿。两版各放一遍，请他哼一哼。'],
+    report:'朋友只哼回了第二版，正是我停了一拍的地方。',
+    feedback:'这一拍，第一位听众记住了。先留着它。',
+    next:'换一位听众再试，调换播放顺序，看看对方会哼回哪一版。'
+  }
+};
+
+function demoCreative(kind) {
+  const {name,mission,exchange,report,feedback,next} = creativeExamples[kind];
+  const start = journey(createCharacter('宿主'),{kind:'mission',confirmed:true,...mission});
+  const {id} = start.result.task;
+  const end = journey(start.next,{kind:'settle',confirmed:true,id,text:report,benefit:'达成',next});
+  const [task] = operate(end.next,{kind:'view',section:'tasks',id,limit:1}).result.tasks;
+  const {before,after,gain} = end.result;
+  const message = [
+    '【虚构演示 · 人物设定和台词均为虚构，不读写个人档】',
+    awaken(null).data.message,
+    name+'：'+task.goal+'。',
+    '【新手任务】'+task.name+' · '+task.action,
+    '【验收】'+task.criteria,
+    '【奖励】'+task.benefit+'。宿主，是否接取？',
+    name+'：接！',
+    ...exchange,
+    name+'：'+task.events[0].text,
+    '叮！「'+task.name+'」'+task.status+' '+task.done+'/'+task.total+'！',
+    '小辰怡：'+feedback,
+    '下一关 · '+task.next
+  ].join('\n');
+  return {demo:true,saved:false,data:{
+    name,task:task.name,status:task.status,done:task.done,total:task.total,goalStatus:task.result.goal,
+    gain,promoted:after.realmLevel>before.realmLevel,next:task.next,message
+  }};
+}
+
+module.exports = {awaken,journey,demoRun,demoCreative};

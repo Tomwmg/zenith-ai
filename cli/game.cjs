@@ -3,12 +3,14 @@
 
 const {randomBytes} = require('node:crypto');
 const {createCharacter, operate} = require('./gameops.cjs');
-const {awaken, journey, demoRun} = require('./awakening.cjs');
+const {awaken, journey, demoRun, demoCreative} = require('./awakening.cjs');
 const {readBook, commitBook, StoreError} = require('./store.cjs');
 
 const help = `自在极意 · 人生修炼系统
   node cli/game.cjs awaken           唤醒系统精灵，首次许愿，回来时接续主线，只读
   node cli/game.cjs demo             体验从许愿、接取到突破境界的第一公里，不读写存档
+  node cli/game.cjs demo pitch       体验虚构的产品主线「一句话发布会」，不读写存档
+  node cli/game.cjs demo song        体验虚构的音乐主线「十秒副歌」，不读写存档
   node cli/game.cjs demo speech      体验虚构的自我介绍主线，不读写存档
   node cli/game.cjs demo swim        体验虚构的泳程任务，不读写存档
   node cli/game.cjs init [昵称]       建立个人档，默认昵称为「行者」
@@ -103,7 +105,9 @@ function demo(swim) {
 async function main(command, args) {
   if (command === 'demo') {
     if (!args.length) return demoRun();
-    requireInput(args.length === 1 && ['swim','speech'].includes(args[0]), '请使用 demo、demo speech 或 demo swim。');
+    requireInput(args.length === 1 && ['pitch','song','swim','speech'].includes(args[0]),
+      '请使用 demo、demo pitch、demo song、demo speech 或 demo swim。');
+    if (args[0]==='pitch' || args[0]==='song') return demoCreative(args[0]);
     return demo(args[0] === 'swim');
   }
   requireInput(['awaken','init','status','view','preview','save','undo'].includes(command), '未知命令，请查看 help。');

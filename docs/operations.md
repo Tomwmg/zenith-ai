@@ -14,9 +14,14 @@ macOS、Linux 使用 `sh scripts/zizai`，Windows PowerShell 将相同参数交�
 
 ## 先选入口
 
-要唤醒或继续，运行只读的 `sh scripts/zizai awaken`。`data.state=new` 时尚未建档，按 [AI 对话指引](../AGENTS.md#第一次觉醒) 先听愿望。`resume` 时从 `data.main` 接续，按需用 `view tasks --id 编号 --limit 2` 读回行动或复盘。意外错误要先解决，不能按无档处理。`status` 对空档另有 `NO_SAVE` 标识。
+要唤醒或继续，运行只读的 `sh scripts/zizai awaken`。`data.state=new` 时尚未建档，按 [AI 对话指引](../AGENTS.md#第一次觉醒) 以「叮！这次，主角是你。」开场。只在首次回应时说一遍。还没说愿望就用 `data.message` 里的提问，已有目标就直接下发第一关。`resume` 时从 `data.main` 接续，按需用 `view tasks --id 编号 --limit 2` 读回行动或复盘。意外错误要先解决，不能按无档处理。`status` 对空档另有 `NO_SAVE` 标识。
 
-仅体验时直接运行 `sh scripts/zizai demo`，读回 `data.message`。虚构档已有记忆和感知成绩，计时跑后按正式规则结算。另有 `demo speech` 和 `demo swim`。三种示例都不读写本人档案。命令清单见 `sh scripts/zizai help`。
+仅体验时运行 `sh scripts/zizai demo`，使用 `data.message` 中的剧情，同一对话只说一次开场白。默认演示的虚构档已有记忆和感知成绩，计时跑后按正式规则结算。自我介绍和泳程演示分别用 `demo speech` 和 `demo swim`。全部示例都在内存运行，不读写本人档案。命令清单见 `sh scripts/zizai help`。
+
+- `sh scripts/zizai demo pitch` · 雷小米接下「一句话发布会」，把技术词改成爸妈能想象的场景。下一关请人复述。
+- `sh scripts/zizai demo song` · 周董董接下「十秒副歌」，自己录两版原创副歌，找一位朋友盲听并尝试哼回。下一关换位听众再试。
+
+两段创作演示的人物设定与台词均为虚构，不代表相关人物使用或推荐。演示通过 `mission` 和 `settle` 接取并验收一次主线。回读 `data.status` 为「已完成」，`done/total` 为 1/1，长远愿望 `goalStatus` 仍为「观察中」。没有测评，战力增量 `gain` 为 0，`promoted` 为 false。只讲作品与反馈，无需给人物打分。
 
 ### 接取和结算
 

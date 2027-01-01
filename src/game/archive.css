@@ -18,3 +18,8 @@
  #content #awakening .heroBand .petFace{width:48px}
  #awakening .trialLine{font-size:14px}
 }
+#awakening .trialTopics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#awakening .trialTopics .act{min-width:0;padding:6px 2px;letter-spacing:0}
+#awakening .trialTopics [aria-pressed=true]{border-color:var(--desk-gold);color:var(--desk-gold);background:#ffe09718}
+#awakening #trialNext{white-space:normal;height:auto;line-height:1.55;padding-block:8px}
+#content #awakening .heroBand h3{text-wrap:balance}

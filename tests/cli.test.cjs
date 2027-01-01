@@ -35,9 +35,7 @@ test('awaken asks for one wish, then resumes the current task without writing', 
   const first = run(['awaken']);
   assert.equal(first.saved, false);
   assert.equal(first.data.state, 'new');
-  for (const phrase of ['系统精灵小辰怡','宿主','你想成为什么样的人']) {
-    assert.ok(first.data.message.includes(phrase));
-  }
+  assert.equal(first.data.message, '叮！这次，主角是你。\n我是你的系统精灵小辰怡。宿主，你想成为什么样的人？');
   assert.deepEqual(Object.keys(first.data.questions), ['wish']);
   assert.equal(run(['awaken','other'], '', false).code, 'INVALID_INPUT');
   assert.equal(fs.existsSync(home), false);
@@ -53,6 +51,7 @@ test('awaken asks for one wish, then resumes the current task without writing', 
     assert.equal(r.base, current.base);
     assert.equal(r.rev, current.rev);
     assert.equal(r.data.state, 'resume');
+    assert.doesNotMatch(r.data.message, /这次，主角是你/);
     assert.equal(r.data.name, '小晴');
     assert.equal(Object.hasOwn(r.data.questions, 'nickname'), false);
     assert.equal(raw(), before);
@@ -238,10 +237,49 @@ test('customization rejects invalid values and keeps local pictures out of CLI r
   assert.equal(raw(), JSON.stringify(old));
 });
 
+test('creative demos settle one fictional task without scoring a person or touching the save', t => {
+  const {home,run,raw} = fixture(t);
+  const examples = [
+    ['pitch','雷小米','一句话发布会','复述',[
+      '我想让爸妈也能听懂我的新品发布会','不用技术词','我们升级了夜景算法',
+      '要是今天过生日，你会怎么跟妈妈说？','妈，吹蜡烛的时候不用开灯，我也能拍清你笑的样子。',
+      '从夜景算法变成了妈妈吹蜡烛时的笑脸'
+    ]],
+    ['song','周董董','十秒副歌','换一位听众',[
+      '我想写一首让人听一遍就会哼的歌','自己录两版原创副歌','盲听','每版只听一遍',
+      '朋友只哼回了第二版，正是我停了一拍的地方'
+    ]]
+  ];
+  const trials = examples.map(([kind,name,task,next,phrases]) => {
+    const trial = run(['demo',kind]);
+    const d = trial.data;
+    assert.equal(trial.demo, true);
+    assert.equal(trial.saved, false);
+    assert.equal(d.name, name);
+    assert.equal(d.task, task);
+    assert.deepEqual([d.status,d.done,d.total,d.goalStatus], ['已完成',1,1,'观察中']);
+    assert.deepEqual([d.gain,d.promoted], [0,false]);
+    assert.ok(d.next.includes(next));
+    assert.equal(d.message.match(/叮！这次，主角是你。/g)?.length, 1);
+    assert.doesNotMatch(d.message, /战力|境界|晋升|undefined/);
+    for (const phrase of ['虚构',name,task,'已完成 1/1',...phrases,d.next])
+      assert.ok(d.message.includes(phrase), phrase);
+    return trial;
+  });
+  assert.equal(run(['demo','pitch','song'], '', false).code, 'INVALID_INPUT');
+  assert.equal(fs.existsSync(home), false);
+  run(['init','--stdin'], {name:'演示之外的昵称'});
+  const before = raw();
+  examples.forEach(([kind],i) => assert.deepEqual(run(['demo',kind]), trials[i]));
+  assert.equal(raw(), before);
+});
+
 test('all demos stay in memory, init creates a blank profile once, all panels are readable', t => {
   const {home,run,raw} = fixture(t);
   const race = run(['demo']);
   assert.equal(race.demo, true);
+  assert.equal(race.data.message.match(/叮！这次，主角是你。/g)?.length, 1);
+  assert.ok(race.data.message.includes(run(['awaken']).data.message));
   assert.equal(race.saved, false);
   assert.deepEqual([race.data.before.power,race.data.after.power,race.data.gain], [98.42,103.81,5.39]);
   assert.deepEqual([race.data.before.attributes.END,race.data.after.attributes.END], [10,22]);
@@ -383,6 +421,8 @@ test('malformed files, links and locks cannot silently overwrite a save', t => {
   assert.equal(run(['demo']).saved, false);
   assert.equal(run(['demo','speech']).saved, false);
   assert.equal(run(['demo','swim']).saved, false);
+  assert.equal(run(['demo','pitch']).saved, false);
+  assert.equal(run(['demo','song']).saved, false);
   assert.equal(raw(), 'broken');
   if (process.platform !== 'win32') {
     const other = path.join(tmp, 'alternate.json');

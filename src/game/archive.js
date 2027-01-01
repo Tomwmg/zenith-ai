@@ -123,7 +123,7 @@ let intakeData={};
 function intake(seed=null,more=false,reviewed=false){
  if(window.zizaiLocal&&personal){openPanel('档案');notice('本项目已有共享档案。请继续修炼或使用另一份项目目录。');return}
  const x={...seed},canResume=!seed&&Object.values(intakeData).some(Boolean);
- page.innerHTML='<div class="heroBand"><span class="petFace"></span><div><h3>叮！我是小辰怡</h3><p>宿主，你想成为什么样的人？<br><button type="button" class="act chosen" id="firstTry">体验觉醒</button></p></div></div>'+
+ page.innerHTML='<div class="heroBand"><span class="petFace"></span><div><h3>我是你的系统精灵小辰怡</h3><p>宿主，你想成为什么样的人？<br><button type="button" class="act chosen" id="firstTry">体验觉醒</button></p></div></div>'+
  '<p>'+(window.zizaiLocal?'这里是离线规则助手，和打开此项目的 AI 共用本机档案，对话各自保留。':'想让 AI 陪你修炼？用 Codex 或 Claude Code 打开项目文件夹，告诉它「小辰怡，读完项目，唤醒我的人生修炼系统」。')+'</p>'+
  '<p class="muted">'+(window.zizaiLocal?'':'网页里是离线规则助手。进度只存当前浏览器，与 AI 项目档案独立。')+'填个昵称就能开始。</p>'+
  (canResume?'<div class="actions"><button class="act" id="intakeRestore">继续本次未提交草稿</button><button class="act" id="intakeForget">丢弃草稿</button></div>':'')+
@@ -364,14 +364,16 @@ function tryAwakening(){
  if($('#intake').dataset.busy)return;
  const form=[...page.childNodes],title=$('#panelTitle'),previous=title.textContent;
  // Match the fictional scores in the CLI demo. Never run these actions against the active character.
- const steps=[
-  ['叮！系统已觉醒',
+ const titleLine='叮！这次，主角是你。';
+ const tracks={
+  '跑步':[
+  [titleLine,
    '<p>第一境 · 平平无奇普通人</p>'+
    '<div class="trialStat">战力 <strong>98.42</strong><span>离突破还差 1.58</span></div>'+
    '<progress value="98.42" max="100" aria-label="距第二境的战力进度"></progress>'+
    '<p class="muted">已测 · 一分钟记住 20 位数字，舒尔特方格 24 秒</p>',
    '宿主，你想成为什么样的人？','我要成为世界上跑得最快的人！'],
-  ['叮！收到宿主愿望',
+  ['收到宿主愿望',
    '<p>新手任务 · 跑出第一公里</p>'+
    '<div class="trialStat">计时跑 <strong>1000</strong> 米</div>'+
    '<p>找块安全的场地，按舒服的节奏跑完全程，回来告诉我用时。</p>'+
@@ -387,18 +389,52 @@ function tryAwakening(){
    '<div class="trialStat">战力 98.42 → <strong>103.81</strong><span>+5.39</span></div>'+
    '<p class="trialReward">第二境 · 初入江湖小菜鸟</p>',
    '下一关，测一次百米。看看你和 <span>9 秒 58</span> 还差多少！']
- ];
+  ],
+  '做产品':[
+   [titleLine,
+    '<p class="trialReward">雷小米 · 新品发布会</p><p>讲稿第一行写着「我们升级了夜景算法」。第一排的爸妈面面相觑。</p>',
+    '宿主，你想让谁听懂这场发布会？','我想让爸妈也听懂！'],
+   ['收到宿主愿望',
+    '<p>新手任务 · 一句话发布会</p><p>不用技术词。只说一句话，讲清谁在什么场景能得到什么好处。</p>',
+    '奖励是一次试讲反馈。宿主，接吗？','接！'],
+   ['叮！主线已接取',
+    '<p>想象一下，今天是妈妈的生日。蛋糕端上来了，屋里的灯熄了。</p>',
+    '你举起这台新手机，会怎么跟妈妈说？','妈，吹蜡烛的时候不用开灯，我也能拍清你笑的样子。'],
+   ['叮！试讲过关',
+    '<p class="trialReward">「一句话发布会」交稿 1/1</p><p>从「夜景算法」到「妈妈吹蜡烛时的笑脸」，这回听众能想象出画面了。</p>',
+    '下一关，把这句话讲给一个人听。放下讲稿，听听他能复述出什么。']
+  ],
+  '写歌':[
+   [titleLine,
+    '<p class="trialReward">周董董 · 深夜录音棚</p><p>同一句副歌，连着唱还是中间停一拍？你试了半小时，越听越拿不准。</p>',
+    '宿主，你希望听众离开录音棚时还记得什么？','我想写一首听一遍就会哼的歌！'],
+   ['收到宿主愿望',
+    '<p>新手任务 · 十秒副歌</p><p>录两版十秒原创副歌，第二版中间停一拍。找位朋友各听一遍，别告诉他区别。</p>',
+    '奖励是一次盲听反馈。宿主，接吗？','接！'],
+   ['叮！主线已接取',
+    '<p>两版都听完了。关掉录音，请朋友把还记得的那一句哼出来。</p>',
+    '他哼回来的是哪一版？','第二版！正是我停了一拍的地方。'],
+   ['叮！盲听完成',
+    '<p class="trialReward">「十秒副歌」首次盲听 1/1</p><p>这位朋友记住了第二版。先保留两份录音，下一次交换播放顺序。</p>',
+    '下一关，换位听众再试一次。看看他会不会也在同一个地方停下来。']
+  ]
+ };
+ let current='跑步';
  function show(step){
+  const steps=tracks[current];
   const [heading,body,line,next]=steps[step];
   title.textContent='体验觉醒';
   page.innerHTML='<section class="stack" id="awakening">'+
    '<div class="heroBand"><span class="petFace"></span><div><h3>'+heading+'</h3><p>虚构演示 · '+(step+1)+'/'+steps.length+' · 不写入档案</p></div></div>'+
+   (step===0||!next?'<div class="trialTopics" role="group" aria-label="选择体验主线">'+Object.keys(tracks).map(k=>
+    '<button class="act" data-trial="'+k+'" aria-pressed="'+(k===current)+'">'+k+'</button>').join('')+'</div>':'')+
    '<section class="card" role="status">'+body+'</section>'+
    '<p class="trialLine"><b>小辰怡</b>　'+line+'</p>'+
    (next?'<button class="act chosen" id="trialNext">'+next+'</button>':
     '<p>轮到你了。用 Codex 或 Claude Code 打开项目，告诉它「小辰怡，唤醒我的人生修炼系统。我想……」</p>')+
    '<button class="act'+(next?'':' chosen')+'" id="trialExit">'+(next?'跳过演示，去建档':'建立我的档案')+'</button>'+
    '<p class="muted">'+(window.zizaiLocal?'在此建档后，网页离线规则助手与本项目的 AI 共用本机档案。':'这里是离线规则助手。浏览器档案与 AI 项目档案独立。')+'</p></section>';
+  $$('#awakening [data-trial]').forEach(b=>b.onclick=()=>{current=b.dataset.trial;show(0)});
   if(next)$('#trialNext').onclick=()=>show(step+1);
   $('#trialExit').onclick=()=>{
    title.textContent=previous;
