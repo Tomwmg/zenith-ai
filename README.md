@@ -1,6 +1,6 @@
-# ![自在极意 · Zenith · AI 人生修炼系统。叮！这次，主角是你。This time, you’re the hero.](docs/zenith-ai.webp)
+# ![自在极意 · Zenith · AI 人生训练系统。叮！这次，主角是你。This time, you’re the hero.](docs/zenith-ai.webp)
 
-**自在极意 · Zenith** 是一套 AI 人生修炼系统，把小说主角的「金手指」带进现实。
+**自在极意 · Zenith** 把小说主角的「金手指」带进现实。
 
 你许愿，AI 发任务。完成一关，看看自己哪里变强了，下一关练什么。
 
