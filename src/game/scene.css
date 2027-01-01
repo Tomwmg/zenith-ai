@@ -1,0 +1,84 @@
+.signature{top:46%}
+.saveSpot{position:absolute;bottom:max(3.25dvh,env(safe-area-inset-bottom));right:var(--pad);text-align:center}
+.saveSpot button{display:block;color:#ffebba;font:600 17px/1.55 var(--song);letter-spacing:.18em;padding:2px 6px;margin-left:auto}
+.saveSpot .icon{width:1.5em;height:1.5em;margin-right:.4em}
+.saveSpot button+button{letter-spacing:.09em;font:12px/1.65 var(--hei);color:#c1dbd3}
+.saveSpot i{display:inline-block;vertical-align:middle;border-radius:50%;width:5px;height:5px;background:#bcf0c3;box-shadow:0 0 5px #87e7b6;margin-right:6px}
+#reminder{position:absolute;top:calc(var(--top) + 66px);right:var(--pad);border:1px solid #ecdc974f;background:#143434dc;padding:8px 14px;letter-spacing:.08em;color:#ffe1a2;font:14px var(--hei);max-width:23vw}
+#reminder:before{content:'✧';margin-right:6px}
+#game .guide{z-index:1}
+#game .idcard b{display:inline-block;max-width:6.4em;vertical-align:middle;overflow:hidden;text-overflow:ellipsis}
+.identity small{max-width:8em;display:inline-block;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+#currentQuest{width:clamp(307px,25vw,440px);padding-right:3.6em}
+#currentQuest .i-next{right:10%}
+#currentQuest strong,.taskname em{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#currentQuest .steps>span+span{font-size:.9em;white-space:nowrap;max-width:7em;text-overflow:ellipsis;overflow:hidden}
+.meter{position:relative;height:4px;background:#e6d6a244;transform:skew(-20deg)}
+.meter b{display:block;height:100%;background:linear-gradient(90deg,#deb77a,#ffefb4);box-shadow:0 0 7px #ffdd88a8}
+.hasNew:before{content:"";display:block;position:absolute;top:.5em;right:30%;width:7px;height:7px;border-radius:50%;background:#e5905f;outline:1px solid #ffcf7b;box-shadow:0 0 10px #f99958}
+#game .place{gap:.35em}
+#game .tools{z-index:6}
+#game .aura{transition:filter .4s;filter:brightness(calc(1 + var(--realm,0) * .32))}
+#game .walker{filter:drop-shadow(1px 2px 2px #2d302324) drop-shadow(0 0 calc(var(--realm,0) * 5px) rgba(255,244,186,calc(var(--realm,0) * .14)))}
+@media(max-aspect-ratio:13/10){#currentQuest{width:270px}#reminder{display:none}}
+@media(max-aspect-ratio:1/1){
+ .credit{display:none}
+ .saveSpot{display:none}
+ .enter{bottom:9%}
+ .tag{bottom:19.6%}
+}
+@media(max-width:850px){
+ .saveSpot{display:none}
+ #reminder{display:none}
+}
+@media(max-width:600px) and (max-aspect-ratio:1/1){
+ #currentQuest{width:222px;padding-right:3.2em}
+ #game .idcard b{max-width:4em}
+ .identity small{max-width:5em}
+ .identity{max-width:120px}
+ .place{overflow:hidden;font-size:11px}
+}
+@media(max-height:570px) and (min-aspect-ratio:1/1){
+ #currentQuest{width:216px;min-width:0;padding-right:2em}
+ .saveSpot,.credit{display:none}
+ .signature{top:45%}
+}
+@media(max-height:650px) and (max-aspect-ratio:1/1){
+ .tag{bottom:20.7%}
+ .enter{bottom:10%}
+}
+body:not(.earth) #game[data-realm="1"] #river{background-image:var(--realm1,var(--town2))}
+body:not(.earth) #game[data-realm="2"] #river{background-image:var(--realm2,var(--town2))}
+body:not(.earth) #game[data-realm="3"] #river{background-image:var(--realm3,var(--town2))}
+body:not(.earth) #game[data-realm="4"] #river{background-image:var(--realm4,var(--town2))}
+body:not(.earth) #game[data-realm="5"] #river{background-image:var(--realm5,var(--town2))}
+#game:not([data-realm="0"]) #river{background-position:50% 76%}
+body:not(.earth) #game[data-realm="3"] .walker{filter:brightness(.86) drop-shadow(0 0 16px #98e6f279)}
+.reached{position:absolute;inset:0;background:radial-gradient(ellipse,#06343cac,#041f27aa),var(--backdrop) center/cover;display:grid;place-items:center;z-index:50;text-align:center;color:var(--light);animation:appear .6s ease-out;text-shadow:0 2px 7px #022229}
+.reached>div{width:90%;padding:15px}
+.reached .i-star{display:block;margin:0 auto 12px;color:#fff2c5;font-size:2.6rem;filter:drop-shadow(0 0 9px #f7e989)}
+.reached small{font-size:17px;letter-spacing:.2em}
+.reached h3{font:600 clamp(38px,6vw,66px) var(--song);color:var(--gold);letter-spacing:.22em;padding-left:.22em;margin:10px 0}
+.reached p{margin:0 0 26px;line-height:1.7}
+.reached button{margin:5px}
+.reached button:last-child{background:#0e2e32cb}
+.book .realmMenu{border:0}
+#content .realmMenu button{font-size:14px;letter-spacing:.05em}
+@media(max-width:450px){#content .realmMenu button{font-size:12px;padding-inline:3px}}
+@media(max-aspect-ratio:2/3){
+ body:not(.earth) #game[data-realm="5"] #river{background-position:88% 76%}
+ body:not(.earth) #game[data-realm="1"] #river{background-position:38% 76%}
+ body:not(.earth) #game[data-realm="4"] #river{background-position:58% 76%}
+}
+
+/* One primary action on the title screen. Keep the logo, motto and button
+   centered together now that there is no additional row below them. */
+@media (aspect-ratio>1/1){
+ body #game #start .signature{top:50%}
+}
+@media (max-aspect-ratio:1/1){
+ body #game #start .enter{bottom:max(7dvh,env(safe-area-inset-bottom) + 18px)}
+ body #game #start .tag{bottom:max(17dvh,env(safe-area-inset-bottom) + 82px)}
+}
+.retired-books{margin-top:1.5em;color:var(--muted);font-size:.9em}
+.retired-books>summary{cursor:pointer;padding:.65em 0}

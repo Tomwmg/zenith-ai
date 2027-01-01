@@ -1,0 +1,17 @@
+{
+  "name": "zizai-jiyi",
+  "version": "4.4.0",
+  "description": "自在极意 · 由你的 AI 唤醒的本地人生修炼系统",
+  "license": "MIT",
+  "private": true,
+  "main": "server.cjs",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.cjs",
+    "test": "node scripts/build.cjs --check && node --test tests/*.cjs",
+    "build": "node scripts/build.cjs",
+    "offline": "node scripts/build.cjs --standalone",
+    "awaken": "node cli/game.cjs awaken",
+    "demo": "node cli/game.cjs demo"
+  }
+}

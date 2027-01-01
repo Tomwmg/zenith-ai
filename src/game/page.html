@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102c30"><title>自在极意 · AI 人生修炼系统 4.4.0</title>
+<link rel="icon" href="data:image/png;base64,@@kiIcon@@"><style>:root{@@assets@@}</style>
+<style>@@style@@</style>
+</head>
+<body>
+@@icons@@
+<main id="game">
+<div id="sky" aria-hidden="true" class="scene"></div>
+<div id="river" aria-hidden="true" class="scene"></div>
+<div class="shadows"></div>
+<div class="world darken" id="people" inert>
+  <div class="floor"><div class="aura"></div></div>
+  <div class="walker" role="img" aria-label="晨光下的白衣青年剑修，腰佩青玉，手执长剑"></div>
+  <button class="guide" aria-label="与系统精灵小辰怡交谈" data-panel="小辰怡">
+    <span class="life"></span><span class="pet"></span>
+    <span class="bubble hideable">@@i:talk@@<span id="spiritName">小辰怡</span></span>
+  </button>
+</div>
+<canvas id="air" aria-hidden="true"></canvas>
+<section class="intro hideable" id="start" aria-label="自在极意启动页">
+  <div class="signature">
+    <div class="brand">
+      <div class="crest">@@emblem@@</div>
+      <h1 class="letter" aria-label="自在极意"><span class="ink">自在极意</span><span class="chop" aria-hidden="true">修炼</span></h1>
+      <div class="roman" aria-hidden="true"><i></i>ZI ZAI JI YI<i></i></div>
+    </div>
+    <div class="tag">AI 人生修炼系统</div>
+    <button id="enter" class="enter">
+      <span class="wing"></span><span class="wing"></span>
+      <span class="gilt"><span class="shine"></span>唤醒系统</span>
+    </button>
+  </div>
+  <div class="credit">自在极意<span>·</span>4.4.0</div>
+</section>
+<section class="world hideable" id="play" aria-label="自在极意主界面" inert>
+  <div id="hudLeft" role="group" aria-label="人物、战力与八维属性">
+  <button class="idcard" data-panel="人物" aria-label="查看人物">
+    <span class="portrait"><span></span></span>
+    <span class="identity"><b></b><small></small><span class="place">@@i:star@@ 待评定</span></span>
+  </button>
+  <button id="powerHUD" class="hideable" data-panel="战力" aria-label="战力明细"></button>
+  <section id="statsDock" aria-label="八维属性">
+    <button id="radarToggle" aria-controls="mapStats" aria-expanded="true">
+     <svg class="hh-radarIcon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M12 1.5 21 7v10l-9 5.5L3 17V7zM3 7l9 5 9-5M12 12v10"/><path d="m12 5.5 5.7 3.1-.6 6.4-5.1 2.6-4-3-2-5.3z" fill="currentColor" fill-opacity=".3"/></svg>
+     <span>八维属性</span><small></small>@@i:next@@</button>
+    <div id="mapStats"></div>
+  </section>
+  </div>
+  <aside id="questDock" aria-label="目标与当前任务">
+  <section class="hud-mission">
+  <button class="mission" id="currentQuest" aria-label="我的任务">
+    <span class="edge"></span>
+    <span class="target">@@i:quest@@</span>
+    <span class="taskname"><small>当前任务</small><span class="divider"></span><em>待选择</em></span>
+    <strong>定下第一件事</strong>
+    <span class="mission-goal" hidden></span>
+    <span class="mission-next" hidden><span>下一步</span><span></span></span>
+    <span class="steps"><span>与小辰怡聊聊</span></span>@@i:next@@
+  </button>
+  <div class="mission-actions">
+   <button id="missionAct" type="button" hidden></button>
+   <button id="missionOpen" type="button">任务详情 @@i:next@@</button>
+  </div>
+  </section>
+  <button id="reminder" hidden></button>
+  </aside>
+  <div id="lifeTools" class="hideable"><button data-panel="境界">@@ki:peak@@境界</button><button data-panel="标准">@@ki:book@@评定标准</button><button data-panel="化身">@@ki:uniform@@换形象</button></div>
+  <button id="heroAction" class="hideable" aria-label="形象动作" title="点击人物，展示招式"></button>
+  <nav class="sections" aria-label="五个面板">
+    <div class="thread"></div>
+    <button data-panel="人物">@@i:user@@<span>人物</span></button>
+    <button data-panel="资源">@@i:coin@@<span>资源</span></button>
+    <button data-panel="任务"><span class="medallion">@@i:paper@@</span><span>任务</span></button>
+    <button data-panel="技能">@@i:sword@@<span>技能</span></button>
+    <button data-panel="成就">@@i:laurel@@<span>成就</span></button>
+  </nav>
+  <button class="back" aria-label="返回启动页" title="返回启动页" id="back">@@emblem@@<span>自在极意</span></button>
+  <div class="saveSpot"><div class="day28-links"><button type="button" data-panel="日记" id="day28-write" title="写日记"><svg class="day28-pen" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 5H4v15h15v-8M10 11l9-9 3 3-9 9-4 1z"/></svg><span>写日记</span></button><button data-panel="日志" title="足迹、近七日、战报与年鉴">@@i:paper@@修行录</button></div><button data-panel="档案" id="day28-status" title="存档管理"><i></i><span></span></button></div>
+
+</section>
+<div class="tools hideable" aria-label="场景工具">
+  <button class="tool" id="artBook" data-panel="绘卷" aria-label="修行绘卷" title="修行绘卷">@@i:gallery@@</button>
+  <button class="tool" id="clean" aria-label="隐去界面，欣赏场景" title="隐去界面，欣赏场景">@@i:eye@@</button>
+  <button class="tool" id="audio" aria-label="开启交互音效" title="开启交互音效" aria-pressed="false">@@i:mute@@</button>
+  <button class="tool" data-panel="设置" aria-label="设置" title="设置">@@i:gear@@</button>
+</div>
+<button class="restore tool" aria-label="恢复界面" title="恢复界面">@@i:eye@@</button>
+</main>
+<dialog id="overlay" aria-labelledby="panelTitle">
+  <article class="sheet">
+    <header><button id="panelBack" aria-label="上一个面板" hidden>@@i:next@@</button><span class="smallseal">@@emblem@@</span><h2 id="panelTitle"></h2><span class="fineline"></span><button class="close" aria-label="关闭">@@i:close@@</button></header>
+    <section id="content"></section>
+  </article>
+<div id="receipt" role="status"></div></dialog>
+<div id="notice" role="status"></div>
+<script>
+window.LIB=@@lib@@;
+@@script@@
+</script>
+</body></html>

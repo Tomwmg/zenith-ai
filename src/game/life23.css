@@ -1,0 +1,155 @@
+/* 日常面板：愿景、目标和任务共用一条纵向路径。 */
+.l-goal-picker{display:none}
+#content .qs .q-vision-copy{font-size:15px;line-height:1.65}
+#content .qs .q-path .q-stage{gap:10px}
+#content .qs .q-path .q-goal{transition:background .16s,border-color .16s;gap:3px 11px}
+#content .qs .q-goals{margin-top:7px;gap:9px}
+body.ki #content .qs .q-path .q-goal:not([aria-pressed=true]){background:#102e51a8;border-color:#78b6ef44}
+body.ki #content .qs .q-path .q-goal:not([aria-pressed=true]) .q-index{color:#78ddff}
+body.ki #content .qs .q-path .q-goal[aria-pressed=true]{background:linear-gradient(110deg,#5a4029,#213353);border-color:#ffbe46;box-shadow:inset 3px 0 #ffb43c}
+body.ki #content .qs .q-path .q-goal:hover{border-color:#a6deff}
+#content .qs .q-path .q-goal-meta{font-size:12px}
+#content .qs .q-path .q-goal-title{font-size:14px}
+#content .qs .q-now .q-top .q-tail{line-height:1.75}
+#content .qs .q-tail strong{display:inline-block;font:600 12px/1.65 var(--hei);color:var(--gold);padding:0 6px;margin-right:8px;background:#e6b4591f;border-radius:4px}
+body.ki #content .qs .q-tail strong{color:#74edff;background:#49dfff1a}
+#content .qs .q-path .q-top .q-tail{-webkit-line-clamp:3}
+#content .qs .q-path .q-now{gap:8px}
+#content .l-tasklinks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;align-items:stretch}
+#content .l-tasklinks:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+#overlay #content .l-tasklinks>button{margin:0;padding:6px;min-height:38px;text-align:center;font:500 13px/1.4 var(--hei);background:#82c2ec0a;border:1px solid var(--edge);border-radius:5px;align-self:stretch;width:100%;justify-content:center}
+#overlay #content .l-tasklinks>button:hover{background:#82c2ec24;border-color:var(--gold)}
+@container (min-width:610px){
+ #content .q-path .q-card:has(.q-meter){display:grid;grid-template-columns:minmax(0,1fr) minmax(125px,29%);align-items:center;column-gap:10px;padding-right:54px}
+ #content .q-path .q-card .q-meter{grid-column:2;grid-row:1/3;margin:0}
+ #content .q-path .q-card .q-tail{grid-column:1/-1}
+}
+@container (max-width:540px){
+ #content .qs .q-path .q-stage{gap:6px}
+ #content .qs .q-path .q-stage h3{font-size:15px;letter-spacing:0}
+ #content .qs .q-vision-copy{font-size:14px;line-height:1.55}
+ #content .qs .q-path .q-goal-step{padding-block:9px}
+ #content .qs .l-goal-picker{display:block;margin:0}
+ #content .qs .q-goal-step:has(.l-goal-picker) .q-goal:not([aria-pressed=true]){display:none}
+ #content .qs .q-path .q-goal[aria-pressed=true]{grid-column:1/-1}
+ #content .qs .q-path .q-goal-meta{font-size:11px}
+ #content .qs .q-path .q-vision .q-stage button{padding-inline:2px}
+ #content .qs .q-now .q-top .q-tail{font-size:13px}
+}
+@container (max-width:345px){
+ #content .qs .q-path .q-vision .q-stage{flex-wrap:wrap;gap:3px}
+ #content .qs .q-path .q-vision .q-stage button{font-size:11px}
+ #content .qs .q-path .q-stage h3{font-size:14px}
+}
+
+/* 收支、储蓄、可动用余额分别展示。 */
+#content .l-resources{container-type:inline-size;gap:12px}
+#overlay #content .l-resources .db-money{display:grid;grid-template-columns:minmax(0,1fr) minmax(175px,1.2fr) auto;align-items:center;gap:5%;padding:17px 22px;margin:0;isolation:isolate;position:relative}
+body.ki #content .l-resources .db-money:after{content:"";background:linear-gradient(90deg,#081d3c35,#0b203ed6 60%,#071c3821);position:absolute;inset:0;z-index:-1}
+#content .l-res-net small{display:block;font:13px/1.5 var(--hei);opacity:.8}
+#overlay #content .l-res-net h3{font:800 clamp(26px,5cqw,35px)/1.45 var(--hei);font-variant-numeric:tabular-nums;letter-spacing:0;color:var(--gold);margin:0;overflow-wrap:anywhere}
+#content .l-res-ledger{display:grid;gap:6px;margin:0;padding:0 0 0 10%;list-style:none;border-left:1px solid #b8d9ff45}
+#content .l-res-ledger li{display:flex;align-items:baseline;justify-content:space-between;font:14px/1.6 var(--hei);gap:6px}
+#content .l-res-ledger li span{opacity:.86;white-space:nowrap}
+#content .l-res-ledger li b{font-weight:600;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#content .l-res-data{display:grid;gap:12px}
+#content .l-res-pair{grid-template-columns:minmax(200px,1fr) minmax(0,2fr)}
+#content .l-res-data :is(.card,.db-moneygrid),#content .l-resources :is(.l-autonomy,.l-balances){margin:0}
+#content .l-res-data .card:only-child{grid-column:1/-1}
+#content .l-res-data .db-window p{line-height:1.65}
+#overlay #content .l-res-data .bigNumber{font:700 23px/1.55 var(--hei);font-variant-numeric:tabular-nums;color:var(--gold);overflow-wrap:anywhere}
+#content .l-balances{display:flex;flex-wrap:wrap;gap:6px 22px;padding:7px 14px;border-block:1px solid var(--edge)}
+#content .l-balances>div{display:flex;align-items:baseline;gap:1em;border:0;padding:0}
+#content .l-balances>div dd{margin:0;font-weight:600}
+#content .l-autonomy .p-streak{padding-top:0}
+#content .l-autonomy progress{width:100%;height:7px}
+#content .l-autonomy p{font-size:12px}
+@container (max-width:600px){
+ #overlay #content .l-resources .db-money{grid-template-columns:1fr auto;gap:9px;padding:12px 14px}
+ #content .l-res-ledger{grid-row:2;grid-column:1/-1;padding:8px 0 0;border-left:0;border-top:1px solid #b8d9ff45;gap:3px}
+ #content .l-res-pair{grid-template-columns:minmax(0,1fr)}
+ #content .l-res-net{font-size:14px}
+ #content .l-res-net small{font-size:12px}
+ #content .l-resources #editRes{padding-inline:10px}
+}
+@container (max-width:540px){
+ #content .l-tasklinks{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #overlay #content .l-tasklinks>button{padding-inline:2px;font-size:12px}
+}
+
+/* 对话。快捷操作与消息在一起，输入区不随消息滚动。 */
+#content .l-spirit{container-type:inline-size}
+#content .l-spirit .lanbar{gap:12px;align-items:center;margin-block:10px}
+#content .l-spirit .petFace{width:64px}
+#content .l-spirit .l-who{display:flex;gap:6px 12px;align-items:center;flex-wrap:wrap}
+#content .l-spirit .l-who h3{margin:0;font-size:18px;letter-spacing:.04em}
+#content .l-spirit #localAI{display:inline-flex;align-items:center;gap:6px;background:transparent;border:0;padding:0;font-size:12px}
+#content .l-spirit #localAI:before{content:"";width:6px;height:6px;background:currentColor;border-radius:50%;box-shadow:0 0 8px currentColor}
+#content .l-spirit .db-chat{gap:6px 17px}
+#content .l-spirit .db-chat button{border:0}
+#content .l-spirit #talklist{padding:16px 8px 15px 0;scrollbar-gutter:stable}
+#content .l-spirit .message{padding:11px 16px;margin-bottom:10px}
+#content .l-spirit .message p{font-size:15px;line-height:1.8;overflow-wrap:anywhere}
+body.ki #content .l-spirit .message{background:linear-gradient(110deg,#193c65,#123253);border-color:#76b7ec3b}
+body.ki #content .l-spirit .message.mine{background:linear-gradient(110deg,#443932,#493427);border-color:#ffc46345}
+#overlay #content .l-spirit .l-replies{margin:0;display:flex;gap:8px;justify-content:flex-start;align-items:center;flex-wrap:wrap}
+#overlay #content .l-spirit .l-replies>.act{flex:0 1 auto;min-height:37px;padding:6px 18px}
+#content .l-spirit .l-replies #trace{margin-left:auto}
+#content .l-spirit .l-compose{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 8px;align-items:center}
+#content .l-spirit .quick{margin:9px 0 4px;grid-column:1/-1;gap:7px}
+#content .l-spirit .quick button{border-radius:16px;white-space:nowrap;padding:6px 13px;font-size:13px;min-height:32px}
+#content .l-spirit #askLan{grid-column:1/-1;gap:8px;display:grid;grid-template-columns:minmax(0,1fr) auto;margin:0}
+#content .l-spirit #askLan textarea{margin:0;line-height:1.6;min-height:69px}
+#content .l-spirit #askLan button{min-width:78px}
+#content .l-spirit .fine{margin:0;font-size:12px;line-height:1.6}
+#content .l-spirit #clearTalk{font-size:12px;opacity:.8;white-space:nowrap;border:0;color:inherit}
+#content .l-spirit #clearTalk:hover{opacity:1;color:var(--gold)}
+@container (max-width:545px){
+ #content .l-spirit .lanbar{gap:2px 8px;flex-wrap:wrap;margin:4px 0}
+ #content .l-spirit .petFace{width:44px}
+ #content .l-spirit .l-who h3{font-size:16px}
+ #content .l-spirit .db-chat{flex-basis:100%;gap:2px;justify-content:space-around}
+ #content .l-spirit .db-chat button{padding-inline:8px;min-height:32px}
+ #content .l-spirit #talklist{padding-block:12px}
+ #content .l-spirit .message{max-width:97%;padding:8px 12px}
+ #content .l-spirit .message p{font-size:14px;line-height:1.67}
+ #overlay #content .l-spirit .l-replies>.act{padding:6px 9px;font-size:13px}
+ #content .l-spirit .l-replies #trace{font-size:12px}
+ #content .l-spirit #askLan button{min-width:52px;padding-inline:10px}
+ #content .l-spirit #askLan textarea{min-height:76px;font-size:15px}
+}
+
+/* 复盘、长期观察与修行录 */
+#content .l-days{margin:12px 0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;font:12px/1.5 var(--hei);font-variant-numeric:tabular-nums}
+#content .l-days span{text-align:center;opacity:.7}
+#content .l-days i{display:block;height:7px;margin-bottom:5px;border-radius:3px;background:#a5c7d635}
+#content .l-days span:is(:last-child,.l-logged){color:var(--gold);opacity:1}
+#content .l-days .l-logged i{background:var(--jade)}
+body.ki #content .l-days .l-logged i{background:#67e1ff}
+#content .l-export .db-options{gap:6px}
+#content .l-export .db-options label{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--edge);border-radius:5px;font-size:13px;cursor:pointer}
+#content .l-export .db-options label:has(input:checked){background:#eabc6020;border-color:var(--gold);color:var(--gold)}
+#content .l-reason{border-left:3px solid var(--gold);padding:10px 12px;background:#eebb5b0e;line-height:1.8}
+#content .l-reason b{color:var(--gold)}
+#content .l-deltas{display:flex;flex-wrap:wrap;gap:6px;padding:6px 0}
+#content .l-deltas span{padding:3px 8px;border:1px solid var(--edge);border-radius:5px;font-size:13px;background:#65cae60f;overflow-wrap:anywhere}
+#content .l-changes{margin-block:6px}
+#content .l-changes summary{font-size:13px}
+/* 小屏用原生菜单切换目标，保留当前目标和任务在同一屏。 */
+@container (max-width:540px){
+ #content .qs .l-goal-picker label{display:flex;position:relative;min-height:34px;padding:0 6px;white-space:nowrap;cursor:pointer;gap:6px;color:var(--desk-jade,var(--jade));border-radius:4px;background:#70b8e415}
+ #content .qs .l-goal-picker label:after{content:"";border:4px solid transparent;border-bottom:0;border-top:5px solid currentColor}
+ #content .qs .l-goal-picker label:focus-within{outline:2px solid currentColor}
+ #content .qs .l-goal-picker select{position:absolute;inset:0;height:100%;width:100%;min-height:0;margin:0;opacity:0;cursor:pointer;font-size:16px}
+ #content .qs .q-path .q-goal[aria-pressed=true]{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;align-items:start}
+ #content .qs .q-path .q-goal-meta{grid-column:2;text-align:left}
+ #content .qs .q-path .q-goal-meta span{display:inline;margin-left:6px}
+ #content .qs .q-goal-step .q-stage{flex-wrap:wrap}
+}
+#content .l-spirit #talklist{min-height:clamp(152px,calc(var(--desk-height,85dvh) - 457px),395px);max-height:clamp(174px,calc(var(--desk-height,85dvh) - 433px),420px)}
+#content .l-spirit:has(.lc-link:not([hidden])) #talklist{min-height:clamp(145px,calc(var(--desk-height,85dvh) - 513px),350px);max-height:clamp(166px,calc(var(--desk-height,85dvh) - 490px),375px)}
+@container (max-width:545px){
+ #content .l-spirit .quick{gap:5px}
+ #content .l-spirit .quick button{font-size:12px;padding:5px}
+ #content .l-spirit #talklist{min-height:clamp(148px,calc(90dvh - 480px),355px);max-height:clamp(160px,calc(90dvh - 443px),370px)}
+}

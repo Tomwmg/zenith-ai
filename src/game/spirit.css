@@ -1,0 +1,17 @@
+#overlay[data-view="小辰怡"]{width:min(680px,94vw)}
+.lanbar{display:flex;gap:16px;align-items:center;margin-bottom:12px}
+.lanbar .petFace{width:82px;flex-shrink:0}
+.lanbar>button{margin-left:auto;flex-shrink:0}
+#content .lanbar p{font-size:12px}
+#talklist{border-block:1px solid var(--edge);max-height:37dvh;overflow-y:auto;scrollbar-width:thin;padding:14px 3px 16px;min-height:150px;overscroll-behavior:contain}
+.message{max-width:92%;width:fit-content;margin:0 0 14px;padding:10px 16px;border:1px solid #bce9db26;background:#234d47ab;border-radius:2px 14px 14px 14px;white-space:pre-line}
+.message.mine{margin-left:auto;border-radius:14px 2px 14px 14px;background:#5a563e8c}
+#content .message p{font-size:15px;margin:0}
+.message small{color:var(--jade);font:12px var(--hei)}
+.quick{display:flex;flex-wrap:wrap;gap:7px;margin:13px 0}
+.quick button{font:13px var(--hei);padding:7px 10px}
+#askLan .act{white-space:nowrap;align-self:stretch}
+#content #askLan textarea{min-height:52px;max-height:24dvh}
+.breathe{animation:glow 1.6s ease-in-out infinite alternate}
+@keyframes glow{to{opacity:.42}}
+@media(max-width:650px){.lanbar .petFace{width:54px}.lanbar{gap:8px}#content .lanbar h3{font-size:16px}#content .lanbar p{font-size:11px}.message{max-width:96%}#content .message p{font-size:14px}#talklist{min-height:130px;max-height:35dvh}#askLan{gap:6px}.quick button{font-size:12px;padding:6px 8px}}

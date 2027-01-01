@@ -1,0 +1,25 @@
+/* Actions stay next to their subject, secondary destinations stay compact. */
+#overlay #content :is(.pg25-toolbar,.pg25-links,.pg25-primary,.pg25-ref-actions){
+ display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0
+}
+#overlay #content .pg25-toolbar{justify-content:space-between}
+#overlay #content .pg25-links{gap:18px}
+#overlay #content .pg25-links .act{
+ flex:0 1 auto;display:inline-flex;align-items:center;justify-content:center;padding:3px 0;
+ min-height:36px;min-width:0;border:0;background:none;box-shadow:none;
+ font:600 14px/1.45 var(--hei);color:#a0dffa
+}
+#overlay #content .pg25-links .act:hover{color:#ffdb80}
+#overlay #content .hn .pg25-titles{grid-template-columns:repeat(4,minmax(0,1fr))}
+#overlay #content .pg25-ref-actions{margin-block:14px}
+#refWork{scroll-margin-top:92px}
+@media(max-width:580px){
+ #overlay #content .pg25-toolbar{gap:3px}
+ #overlay #content .pg25-primary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:7px}
+ #overlay #content .pg25-primary .act{min-width:0;padding-inline:4px;font-size:14px}
+ #overlay #content .pg25-links{gap:8px;width:100%;justify-content:space-between}
+ #overlay #content .pg25-ref-actions .act{flex:1;padding-inline:5px}
+}
+
+#overlay #content .hn .ax23-count{min-height:0;margin-block:-4px}
+#overlay #content .pg25-toolbar .ref-link{align-self:center}

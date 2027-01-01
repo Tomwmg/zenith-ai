@@ -1,0 +1,81 @@
+.ref-link,.ref-guide a{font:14px/1.6 var(--hei);color:#f1d192;border-bottom:1px solid #efd4936e;align-self:flex-start;text-align:left;max-width:100%;text-decoration:none}
+.ref-link:hover,.ref-guide a:hover{color:#fff1cb}
+.ref-tools{flex-wrap:wrap}
+.ref-choose{margin:17px 0 12px}
+#content .ref-choose select{width:min(46%,240px)}
+.ref-choose>div{text-align:right;font:13px/1.8 var(--hei);color:#c9d3cc}
+.ref-choose b{color:#ffdf9e}
+.ref-jump{display:flex;justify-content:space-between;margin-bottom:14px;align-items:center;flex-wrap:wrap;gap:10px}
+.ref-lead{margin:0 0 16px;padding:14px 17px;background:linear-gradient(90deg,#173934,#17383de0 68%,#17383dbb),var(--dawn2) center 43%/cover;border-left:2px solid #ecd293}
+#content .ref-lead p{font-size:14px;color:#e3efe5;line-height:1.7;margin:0}
+.ref-twrap{width:100%;overflow:auto;margin:12px 0 16px;border:1px solid #dfc6834d;scrollbar-color:#d8c08c80 transparent}
+.ref-table{border-collapse:collapse;text-align:center;width:100%;font:14px/1.5 var(--hei);color:#e6efec}
+.ref-table :is(th,td){padding:9px 7px;border-bottom:1px solid #ebd38924}
+.ref-table td:first-child{font-weight:500}
+.ref-table thead{color:#ffe5b4;background:#39635670}
+.ref-table tbody tr:nth-child(2n){background:#0a292c75}
+.ref-table tbody tr:hover{background:#385e5860}
+.ref-matrix{min-width:520px}
+.ref-matrix th{max-width:116px;font-size:13px}
+.ref-matrix tr>td:nth-child(2){color:#f2d391}
+.ref-matrix :is(th,td):first-child{position:sticky;left:0;background:#193c3d;white-space:nowrap}
+.ref-matrix tbody tr:first-child td{background:#1a4944;color:#abe7cd}
+.ref-row{display:grid;grid-template-columns:55px auto;gap:12px;border-bottom:1px solid var(--edge);padding:16px 8px}
+.ref-row>span{font:22px/1.45 Georgia;color:#dec182}
+.ref-row.here{background:#3c7d6b40}
+.ref-row .muted{white-space:pre-line}
+.ref-groups{display:flex;gap:10px;margin:10px 0}
+#content .ref-groups select{width:145px}
+#content .ref-proofs{margin:0}
+.ref-proofs section{padding:13px 0;border-top:1px solid var(--edge)}
+.ref-tabs{gap:2px}
+#content .ref-tabs button{padding-inline:9px}
+#content .ref-level[open]{background:#1744415c;padding:0 12px 10px}
+#content .ref-level[open] summary{color:#ffe8b5}
+@media(max-width:620px){.ref-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}#content .ref-tabs button{padding:7px 0}.ref-tabs button:last-child{grid-column:span 2}.ref-row{grid-template-columns:42px auto;padding:12px 4px}.ref-table{font-size:12px}.ref-table :is(th,td){padding:8px 5px}.ref-matrix{min-width:470px}.ref-row>span{font-size:18px}#content .ref-choose .actionlink{font-size:13px}.ref-choose{flex-wrap:wrap}.ref-choose>div{flex:1}.ref-level>summary{line-height:1.8}.ref-tools{gap:8px}}
+.ref-test29 td,.ref-test29 th{overflow-wrap:anywhere}
+.ref-test29 :is(td,th):nth-child(2){white-space:nowrap}
+.ref-test29 :is(td,th):nth-child(3){font-variant-numeric:tabular-nums}
+.ref-test29 :is(td,th):last-child{max-width:9em}
+.ref-sources29{display:grid;gap:.65em;margin:1em 0}
+@media(max-width:620px){
+ .ref-test29 :is(td,th){padding:7px 3px;line-height:1.55}
+ #content .ref-choose select{max-width:100%}
+ .ref-row{grid-template-columns:2em minmax(0,1fr)}
+}
+.ref-formula05,.ref-trial05{
+ margin:14px 0;padding:14px 16px;border-left:3px solid var(--gold);
+ background:linear-gradient(108deg,#063030b0,#183a34a0);
+ overflow-wrap:anywhere
+}
+.ref-formula05 b,.ref-trial05 output b{font:600 16px/1.7 var(--hei);color:#ffe3a4;font-variant-numeric:tabular-nums}
+.ref-formula05 sup{font-size:12px}
+#overlay #content .ref-trial05{border:1px solid #6ccec359;border-radius:8px}
+#overlay #content .ref-trial05>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#overlay #content .ref-trial05 select{min-width:0;max-width:100%;width:100%;font:14px var(--hei);margin:5px 0}
+.ref-trial05 output{display:flex;gap:4px 12px;flex-wrap:wrap;align-items:center;justify-content:space-between;border-top:1px solid var(--edge);margin-top:7px;padding-top:10px;font:14px var(--hei)}
+body.ki :is(.ref-formula05,.ref-trial05){background:linear-gradient(112deg,#13375bcc,#0a213ccc)}
+body.ki #overlay #content .ref-trial05{border-color:#58a3e66b}
+.ref-works05 td:last-child{text-align:left}
+.ref-works05 :is(td,th):first-child{white-space:nowrap}
+@media(max-width:620px){
+ .ref-formula05,.ref-trial05{padding:11px 10px}
+ .ref-formula05 b,.ref-trial05 output b{font-size:14px}
+ #overlay #content .ref-trial05>div{grid-template-columns:minmax(0,1fr);gap:3px}
+ #overlay #content .ref-trial05 label{display:flex;align-items:center;justify-content:space-between;gap:10px}
+ #overlay #content .ref-trial05 select{width:60%;margin:2px 0}
+}
+.ref-attr41 :is(td,th){font-variant-numeric:tabular-nums}
+.ref-attr41 :is(td,th):first-child{text-align:left}
+.ref-attr41 th:not(:first-child){white-space:nowrap}
+.ref-weight41{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
+.ref-weight41 label{display:flex;align-items:center;gap:6px}
+#overlay #content .ref-weight41 input{max-width:6em;margin:0}
+@media(max-width:620px){
+.ref-attr41 :is(td,th){font-size:12px;padding:7px 3px}
+.ref-attr41 :is(td,th):first-child{overflow-wrap:anywhere}
+.ref-weight41{gap:6px}
+}
+.ref-compare44{grid-template-columns:repeat(auto-fit,minmax(min(100%,14em),1fr));font-size:.92em}
+.ref-compare-table44 :is(th,td):not(:first-child){white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+@media(max-width:520px){.ref-compare-table44 :is(th,td){padding:8px 4px;font-size:12px}}

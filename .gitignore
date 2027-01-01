@@ -1,0 +1,37 @@
+# Character data and player exports should never be committed.
+.local/
+**/.book.lock
+**/.book-*.tmp
+*.json
+!package.json
+!src/attributes.json
+!src/skill-data.json
+*.jsonl
+*.sqlite*
+*.db
+*.bak
+*.log
+.env*
+*.key
+*.pem
+*.zip
+*.tar*
+*.app/
+.DS_Store
+._*
+node_modules/
+dist/
+coverage/
+.vscode/
+.idea/
+.claude/
+.codex/
+*.local.*
+自在极意-*.txt
+阶段战报-*.txt
+*.csv
+*.tsv
+*.ndjson
+
+# Verified portable Node runtime, downloaded locally when needed
+.runtime/

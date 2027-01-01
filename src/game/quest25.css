@@ -1,0 +1,28 @@
+/* Keep the next action with the tracked card, and association next to creation. */
+#content .qs .q25-follow{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+#content .qs .q25-follow>.act{margin:0;white-space:nowrap;align-self:center;min-height:42px;padding-inline:16px}
+#content .qs .q-now>.q-stage{flex-wrap:wrap}
+#content .qs .q-stage .q-attach{margin:0}
+#content .q25-follow .q-link{height:100%}
+#content .fl-root .fl25-purpose{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+#content .fl-root .fl25-purpose .act{margin:0}
+#content .fl-root .fl25-purpose>div,#content .fl-root .fl25-purpose>h4{margin-right:auto}
+#content .fl-root .fl25-purpose h4,#content .fl-root .fl25-purpose p{margin-block:2px}
+@container(max-width:500px){
+ #content .fl-root .fl25-purpose>h4,#content .fl-root .fl25-purpose>div{flex:1 1 100%}
+ #content .fl-root .fl25-purpose{gap:6px}
+ #content .fl-root .fl25-purpose .act{padding-inline:8px;flex:1 1 auto}
+}
+@container(max-width:470px){
+ #content .qs .q25-follow{grid-template-columns:1fr;gap:0}
+ #content .qs .q25-follow>.act{min-height:37px;margin-top:4px}
+}
+
+/* Single-step tasks keep the optional delivery decision next to the save action. */
+#content .qs .q28-deliver{
+ display:grid;gap:4px;padding:11px 14px;border:1px solid var(--desk-line);border-radius:var(--desk-radius);background:var(--desk-card);
+}
+#content .qs .q28-deliver:has(input:checked){border-color:var(--desk-jade)}
+#content .qs .q28-deliver :is(.q-checkbox,.q-note){margin:0}
+#content .qs .q28-deliver .q-note{font-size:13px;line-height:1.5}
+#content .qs .q28-deliver:has(input:disabled){opacity:.68}

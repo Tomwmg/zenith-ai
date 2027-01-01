@@ -1,0 +1,122 @@
+/* Short paths between the five panels. Leave editor headers untouched while entering data. */
+#panelRoute{display:flex;align-items:center;gap:1px;border:1px solid var(--edge);background:#031d2599;border-radius:7px;padding:2px;letter-spacing:0}
+body.ki #panelRoute{background:#04142cdb;border-color:#94b8ef60}
+#panelRoute button{font:600 14px/1.35 var(--hei);padding:7px 11px;color:#d0e2de;white-space:nowrap;border-radius:4px;min-height:32px}
+body.ki #panelRoute button{color:#c9e1ff}
+#panelRoute button[aria-current]{background:#f6dc9a;color:#122f2f}
+body.ki #panelRoute button[aria-current]{background:var(--strip);color:#061932}
+#panelRoute button:last-child{color:var(--gold)}
+#panelRoute button:hover:not([aria-current]){color:white;background:#c4edff29}
+#panelRoute button:focus-visible{outline-offset:-2px}
+#overlay .sheet:has(#content form:not(#askLan)) #panelRoute{display:none}
+#overlay .sheet>header .close,#overlay .sheet>header #panelBack{flex-shrink:0}
+#overlay .sheet>header #panelTitle{min-width:0;overflow:hidden;text-overflow:ellipsis}
+#overlay .sheet>header .fineline{min-width:0}
+#overlay .sheet>header:has(#panelRoute:not([hidden])){gap:9px}
+@media(min-width:730px) and (max-width:920px){
+ #panelRoute button{font-size:13px;padding-inline:8px}
+}
+@media(max-width:729px){
+ #overlay .sheet>header:has(#panelRoute:not([hidden])){flex-wrap:wrap;gap:6px 8px;padding:8px 12px}
+ #panelRoute{order:5;width:100%;justify-content:space-around;padding:1px}
+ #panelRoute button{padding:4px 2px;flex:1;font-size:13px;min-height:30px}
+ #panelRoute button:last-child{flex:1.35}
+ #overlay .sheet{scroll-padding-top:100px}
+ #overlay .sheet>header #panelTitle{max-width:calc(100% - 145px);letter-spacing:.025em;font-size:17px}
+ #overlay .sheet>header .fineline{margin:0}
+}
+@media(max-width:430px){
+ #overlay .sheet>header{padding-inline:12px}
+ #overlay .sheet>header:has(#panelBack:not([hidden])) .smallseal{display:none}
+ #overlay .sheet>header #panelTitle{max-width:calc(100% - 108px)}
+ #overlay .sheet>header .fineline{display:none}
+ #overlay .sheet>header .close{margin-left:auto}
+}
+@media(max-height:530px){
+ #panelRoute{display:none}
+ #overlay .sheet>header{padding-block:5px;margin-bottom:5px;gap:8px}
+ #overlay .sheet{scroll-padding-top:54px;max-height:94dvh}
+}
+#game #lifeTools :is(#quickStats,#quickArchive){display:none}
+#game #lifeTools #quickArchive .icon{font-size:1.18em;color:#90dcff;stroke-width:1.9}
+body:not(.ki) #lifeTools #quickArchive .icon{display:none}
+/* If the full radar cannot fit, keep an explicit, one-touch shortcut to it. */
+@media(max-aspect-ratio:13/10),(max-width:910px),(max-height:655px){
+ #game #lifeTools #quickStats{display:flex;justify-content:center;align-items:center}
+ body:not(.ki) #lifeTools #quickStats svg{display:none}
+}
+@media(min-width:721px) and (min-height:580px) and (max-aspect-ratio:13/10){
+ body:not(.ki) #game #lifeTools{width:300px}
+}
+@media(min-width:1151px) and (min-height:681px) and (min-aspect-ratio:13/10){
+ body.ki #game #currentQuest{width:clamp(270px,23.5vw,400px);top:calc(var(--top) + clamp(65px,9dvh,100px) + 2.8dvh)}
+ body.ki #game #lifeTools button{min-height:35px}
+ body.ki #game #reminder{top:calc(var(--top) + clamp(101px,7.7vw,130px))}
+}
+@media(max-width:720px) and (max-aspect-ratio:1/1){
+ #game #lifeTools #quickArchive{display:flex;align-items:center;justify-content:center}
+ body #game #lifeTools button{min-height:30px}
+ body.ki #game #lifeTools button{padding-block:.52em}
+ body:not(.ki) #game #lifeTools{width:clamp(86px,23vw,112px)}
+ body:not(.ki) #game #lifeTools button{font-size:12px}
+ body #game #currentQuest strong{-webkit-line-clamp:2}
+ body.ki #game #currentQuest{max-width:calc(100% - 122px)}
+ body:not(.ki) #game #currentQuest{max-width:min(65vw,270px)}
+}
+@media(max-width:720px) and (max-aspect-ratio:1/1) and (min-height:620px){
+ body #game #play #reminder:not([hidden]){display:block;top:auto;bottom:calc(max(98px,13.8dvh) + env(safe-area-inset-bottom));max-width:42vw;right:var(--pad);font-size:11px;letter-spacing:.01em;padding:5px 8px;border-radius:3px;min-height:29px}
+}
+@media(max-width:720px) and (max-aspect-ratio:1/1) and (max-height:659px){
+
+ body #game #lifeTools{gap:2px}
+ body #game #lifeTools button{min-height:27px}
+}
+@media(max-height:580px) and (min-aspect-ratio:1/1){
+ body #game #play #back,body #game #play .saveSpot{display:none}
+ body:not(.ki) #game #lifeTools{width:min(246px,45vw)}
+ body:not(.ki) #game #lifeTools button{font-size:11px;letter-spacing:0;padding-inline:2px}
+ body.ki #game #lifeTools button{padding-inline:6px;font-size:11px}
+ body #game .guide .bubble{font-size:11px;bottom:-2.25em;white-space:nowrap;min-width:74px}
+}
+@media(max-width:540px) and (min-aspect-ratio:1/1){
+ body #game #lifeTools #quickStats{display:none}
+}
+
+@media(min-width:730px){
+ #overlay .sheet>header #panelRoute{margin-left:auto}
+ #overlay .sheet>header #panelRoute:not([hidden])~.close{margin-left:0}
+ #overlay .sheet:has(#content form:not(#askLan)) header #panelRoute~.close{margin-left:auto}
+ #overlay .sheet>header:has(#panelRoute:not([hidden])) .fineline{margin-inline:0}
+ #overlay .sheet>header:has(#panelRoute:not([hidden])) #panelTitle{font-size:clamp(18px,2.1vw,22px);letter-spacing:.05em}
+}
+@media(min-width:721px) and (max-aspect-ratio:13/10){
+ #game #play #reminder:not([hidden]){display:block;top:calc(var(--top) + 103px)}
+}
+@media(min-width:721px) and (max-width:910px){
+ body:not(.ki) #game #lifeTools{width:275px}
+}
+@media(min-width:910px) and (max-height:655px){
+ body:not(.ki) #game #lifeTools{width:280px}
+}
+
+
+@media(max-width:720px) and (max-height:535px) and (max-aspect-ratio:1/1){
+ #game #lifeTools #quickArchive{display:none}
+}
+@media(min-aspect-ratio:1/1) and (max-height:410px){
+ body.ki #game .identity b{font-size:13px;line-height:1.1}
+ body.ki #game .identity .place{line-height:1.25;padding-block:0;margin-top:.1em}
+ body.ki #game .identity{line-height:1.15}
+ body.ki #game .idcard{height:max(43px,13dvh)}
+}
+/* Avoid crowding the companion just above the threshold for the radar card. */
+@media(min-width:911px) and (min-height:656px) and (min-aspect-ratio:13/10) and (max-aspect-ratio:14/10){
+ body:not(.ki) #game #mapStats{width:22vw;padding-inline:14px}
+}
+@media(min-width:911px) and (max-width:984px) and (min-aspect-ratio:14/10){
+ body:not(.ki) #game #mapStats{width:22vw;padding-inline:14px}
+}
+/* Allow a five-character title beside a short player name without clipping its final glyph. */
+@media(max-width:600px) and (max-aspect-ratio:1/1){
+ body #game .idcard .identity small{display:inline-block;max-width:5.35em;letter-spacing:0;font-size:10px;margin-left:5px}
+}

@@ -1,0 +1,53 @@
+.rk-root{--r-line:#94bcab50;--r-light:#afe7ce;--r-gold:#f5db98;--r-base:#0927259c;overflow-wrap:anywhere}
+.ki .rk-root{--r-line:#4986c66b;--r-light:#80ebff;--r-gold:#ffdb60;--r-base:#071d41bd}
+#overlay .rk-root [hidden]{display:none!important}
+.rk-root :is(.grid2,.rk-guide,.rk-phases,.rk-call,.rk-proof)>*{min-width:0}
+#overlay #content .rk-root .rk-call,#overlay #content .rk-root .rk-proof{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;background:var(--r-base);border-left:3px solid var(--r-gold)}
+#overlay #content .rk-root .rk-proof{border:0;border-bottom:1px solid var(--r-line);padding:12px 0;background:none}
+.rk-root :is(.rk-call,.rk-proof)>div{flex:1 1 66%}
+.rk-root .rk-proof b{display:block;padding-top:3px}
+#overlay #content .rk-root :is(.rk-guide,.rk-call,.rk-proof,.rk-criterion) p{font-size:14px;line-height:1.65;margin:4px 0 0}
+.rk-guide,.rk-phases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rk-phases{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rk-guide>div,.rk-phases>div,.rk-criterion,.rk-equation{padding:11px 14px;background:var(--r-base);border:1px solid var(--r-line);border-radius:6px;line-height:1.55}
+.rk-phases b,.rk-phases small{display:block}
+.rk-proof small,.rk-phases small,.rk-guide small,.rk-criterion small,.rk-chart small{color:var(--r-light);font-size:13px}
+.rk-guide>div:nth-child(3) small{color:#ffb48b}
+.rk-phases .rk-here,.rk-equation,.rk-migrate{border-color:var(--r-gold)}
+.rk-here b,.rk-stamp,.rk-equation,.rk-proof strong,#rk-status{color:var(--r-gold)}
+.rk-stamp{font-size:13px;padding:4px 0}
+.rk-chart svg{width:100%;display:block;color:var(--r-light);margin:12px auto}
+.rk-measure{height:7px;background:var(--r-base);border-radius:10px;overflow:hidden}
+.rk-measure i{display:block;height:100%;background:linear-gradient(to right,var(--r-light),var(--r-gold))}
+.rk-root select,.rk-root input,.rk-root textarea{max-width:100%}
+.rk-root textarea{resize:vertical}
+.rk-review{padding:10px 14px;border-left:3px solid var(--r-light);background:var(--r-base);overflow-wrap:anywhere}
+#overlay #content .rk-review p{margin:0 0 4px;line-height:1.55;font-size:14px}
+.rk-review b{color:var(--r-light);white-space:nowrap}
+.rk-review small{font-size:13px;opacity:.82}
+@media(max-width:580px){
+.rk-guide,.rk-phases,#overlay #content .rk-root .grid2{grid-template-columns:minmax(0,1fr);gap:6px}
+.rk-phases>div{display:flex;gap:10px;align-items:baseline}
+.rk-phases b{flex:none}
+#overlay #content .rk-root :is(.rk-call,.rk-proof){padding:10px;gap:7px}
+#overlay #content .rk-root :is(.rk-call,.rk-proof)>div{flex-basis:100%}
+.rk-guide>div,.rk-phases>div{padding:8px 10px}
+}
+
+/* Keep each role visually distinct from its epithet without changing saved labels. */
+#content .realm-heading{font:inherit;color:inherit;letter-spacing:0;white-space:nowrap}
+#content .realm-heading .realm-prefix{font-size:.8em;font-weight:600;opacity:.9}
+#content .realm-heading .realm-dot{display:inline;font:inherit;font-size:.85em;opacity:.88}
+#content .realm-heading .realm-role{font-weight:800}
+
+/* Structured high-rank evidence and optional cross-panel source references. */
+#overlay #content .rk-root .rk-audit{min-width:0;margin:0;border:1px solid var(--r-line);border-radius:6px;padding:12px;background:var(--r-base)}
+#overlay #content .rk-root .rk-audit legend{color:var(--r-gold);font-weight:700;padding-inline:5px}
+#overlay #content .rk-root :is(.rk-audit,.rk-origin) p{font-size:14px;line-height:1.55;margin:0 0 10px;color:var(--desk-muted,var(--r-light))}
+#overlay #content .rk-root .rk-origin p{margin-top:10px}
+#overlay #content .rk-root :is(.rk-audit,.rk-origin) .grid2{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#overlay #content .rk-root :is(.rk-audit-start,.rk-audit-axis){grid-column:1/-1}
+#overlay #content .rk-root :is(.rk-audit,.rk-origin) :is(input,select,textarea){min-width:0;width:100%;box-sizing:border-box;text-overflow:ellipsis}
+@media(max-width:680px){
+ #overlay #content .rk-root :is(.rk-audit,.rk-origin) .grid2{grid-template-columns:minmax(0,1fr)}
+}

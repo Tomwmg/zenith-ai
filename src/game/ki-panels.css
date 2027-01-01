@@ -1,0 +1,5 @@
+/* Keep the selected character and landscape names visible at small sizes. */
+#content .cp-dress [hidden]{display:none}
+#content .art.logo .letter .ink{white-space:nowrap}
+#game #play #lifeTools button{display:inline-flex;align-items:center;justify-content:center}
+#content .art.land:after{background-size:cover}

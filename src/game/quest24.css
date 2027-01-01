@@ -1,0 +1,41 @@
+/* 核对交付与效果。按行动记录带入测评，保留当前主题。 */
+body #overlay #content .qs {
+ & .q24-auto{color:var(--desk-jade);font-size:13px}
+ & .q24-entry{gap:12px}
+ & .q24-progress,& .q24-verdict,& .q24-bridge{
+   border:1px solid var(--desk-line);background:var(--desk-card);padding:14px 16px;border-radius:var(--desk-radius)
+ }
+ & .q24-progress .q-meter{margin:0}
+ & .q24-progress p{margin:8px 0 0}
+ & .q24-progress details{margin:8px 0 0}
+ & .q24-progress details summary{padding:8px 0}
+ & .q24-verdict{display:grid;grid-template-columns:minmax(128px,1fr) 2fr;gap:12px;align-items:center}
+ & .q24-review label,& .q24-review .q-note{margin:0}
+ & .q24-review .q-note{font-size:14px;line-height:1.65}
+ & .q24-more{margin-block:0}
+ & .q24-more>summary{padding:11px 0;color:var(--desk-jade)}
+ & .q24-more:not([open])>summary:after{content:"可稍后补";float:right;font-size:13px;font-weight:500;color:var(--desk-muted)}
+ & .q24-more .q-fields{margin:0}
+ & .q24-more .q-fold{margin:0}
+ & .q24-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ & .q24-bridge{display:flex;gap:12px;justify-content:space-between;align-items:center}
+ & .q24-bridge b{font-size:15px;color:var(--desk-ink);font-weight:650}
+ & .q24-bridge small{display:block;color:var(--desk-muted);font-size:13px}
+ & .q24-bridge button{flex:none;align-self:center}
+ & .q-event .q24-bridge{box-shadow:none;margin:8px 0 4px;padding:9px 12px;background:var(--desk-hover)}
+}
+@container(max-width:490px){
+ body #overlay #content .qs{
+  & .q24-progress,& .q24-verdict,& .q24-bridge{padding:11px 12px}
+  & .q24-verdict,& .q24-three{grid-template-columns:1fr;gap:9px}
+  & .q24-three label,& .q24-verdict label{display:grid;grid-template-columns:74px minmax(0,1fr);gap:8px;align-items:center}
+  & .q24-three select,& .q24-verdict select{margin:0}
+  & .q24-verdict .q-note{font-size:13px}
+  & .q24-review>.actions .chosen{flex:2 1 auto}
+  & .q24-bridge{gap:8px}
+  & .q24-bridge small{font-size:12px}
+  & .q24-bridge b{font-size:14px}
+  & .q24-bridge button{font-size:13px}
+  & .q24-more>summary{font-size:14px}
+ }
+}

@@ -1,0 +1,247 @@
+/* A single card for the selected character and current power. All dimensions are relative
+   to the outer rail, so a long name or project cannot displace the play controls. */
+#game{
+ --hh-bg:linear-gradient(120deg,#0b1d37f7,#102d50ed);
+ --hh-hi:#ffcb60;--hh-cyan:#6ce6ff;--hh-low:#bed4eb;
+ --hh-edge:#8dbce05e;--hh-rim:#709bc42e;
+ --hh-cut:13px;--hh-face:clamp(58px,min(5.1vw,8dvh),88px);
+ --hh-font:clamp(14px,1.06vw,18px);--hh-p:1.06em;
+ --hh-w:clamp(285px,min(23.5vw,48dvh),430px);
+ --hh-tools:clamp(38px,3.05vw,50px);
+ --hh-corner:polygon(0 0,calc(100% - var(--hh-cut)) 0,100% var(--hh-cut),100% 100%,0 100%);
+}
+body:not(.ki) #game{
+ --hh-bg:linear-gradient(120deg,#072b32e8,#0c3739d6);--hh-hi:#f6daa0;--hh-cyan:#a3eed8;--hh-low:#c5e2df;
+ --hh-edge:#9bdbca58;--hh-rim:#9bdcd827;--hh-cut:5px;
+}
+#hudLeft{
+ position:absolute;left:var(--pad);top:var(--top);width:var(--hh-w);z-index:4;
+ font:600 var(--hh-font)/1.35 var(--hei);filter:drop-shadow(0 4px 10px #03102440)
+}
+#game #hudLeft>.idcard,#game #hudLeft>#powerHUD,#game #questDock #currentQuest,#game #play #mapStats{
+ position:relative;inset:auto;width:100%;max-width:none;min-width:0;box-sizing:border-box;
+ margin:0;padding:0;background:var(--hh-bg);font-size:inherit;letter-spacing:0;
+ text-shadow:none;border:1px solid var(--hh-edge);border-radius:0;box-shadow:none;
+ transition:filter .18s ease,color .18s ease;
+}
+#game #hudLeft>:is(.idcard,#powerHUD):hover,#game #play #mapStats:hover{filter:brightness(1.16)}
+#game #hudLeft>.idcard{
+ display:flex;align-items:center;gap:.85em;height:auto;padding:.86em var(--hh-p) .72em;
+ border-bottom:0;clip-path:var(--hh-corner);box-shadow:inset 0 2px 0 var(--hh-hi);
+}
+#game #hudLeft>.idcard:before,#game #hudLeft>.idcard:after,
+#game #hudLeft .portrait:before,#game #hudLeft .portrait:after,#game #hudLeft .place:before{display:none}
+#game #hudLeft .portrait{
+ height:var(--hh-face);width:var(--hh-face);aspect-ratio:1;flex:none;
+ padding:2px;border:2px solid var(--hh-hi);background:#071a36;box-shadow:0 2px 7px #050f2270;
+}
+#game #hudLeft .identity{
+ min-width:0;max-width:none;flex:auto;display:grid;grid-template-columns:fit-content(48%) minmax(0,1fr);
+ align-items:center;column-gap:.65em;row-gap:.36em;line-height:1.35;overflow:hidden;
+}
+#game #hudLeft .identity :is(b,small){overflow:hidden;white-space:nowrap;text-overflow:ellipsis;letter-spacing:.025em}
+#game #hudLeft .identity b{max-width:7em;font:800 1.36em/1.25 var(--hei);color:#fff}
+#game #hudLeft .identity b.short-id:before{content:'宿主';font-size:.75em;font-weight:650;color:var(--hh-low);margin-right:.45em;vertical-align:.06em}
+#game #hudLeft .identity small{
+ display:block;justify-self:start;margin:0;max-width:100%;min-width:0;line-height:1.5;
+ font:650 .84em/1.4 var(--hei);padding:.14em .58em;color:#ffdb8c;
+ border:1px solid #edbc5d80;border-radius:4px;background:linear-gradient(105deg,#feaf2830,#fea94211)
+}
+#game #hudLeft .identity small:before{
+ display:inline-block;content:'';width:.84em;height:.84em;vertical-align:-.02em;margin-right:.4em;
+ clip-path:polygon(0 22%,27% 42%,50% 5%,73% 42%,100% 22%,86% 84%,14% 84%);background:linear-gradient(#fffba7,#ffb734)
+}
+#game #hudLeft .place{
+ display:flex;align-items:center;gap:.56em;grid-column:1/-1;margin:0;padding:0;
+ font:650 1em/1.4 var(--hei);color:var(--hh-hi);white-space:nowrap;
+}
+#game #hudLeft .place .realm-title{font-size:inherit;flex:0 1 auto;min-width:0;letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis}
+#game #hudLeft .hud-phase{font:600 .92em/1 var(--hei);padding-left:.55em;border-left:1px solid #9fccec70;color:var(--hh-low)}
+#game #hudLeft #powerHUD{
+ display:grid;grid-template-columns:minmax(0,1fr);gap:.55em;padding:.68em var(--hh-p) .94em;clip-path:none;
+ border-top-color:var(--hh-rim);font-family:var(--hei);font-weight:650
+}
+#game #hudLeft #powerHUD .bp-head{display:flex;gap:.32em;font-size:1em;line-height:1;align-items:center}
+#game #hudLeft #powerHUD .bp-head svg{width:1.05em;height:1.2em;display:block}
+#game #hudLeft #powerHUD .bp-head b{font-size:1.5em;color:var(--hh-hi);padding:0 .12em 0 .08em}
+#game #hudLeft #powerHUD .bp-head small{display:block;color:var(--hh-low);font-size:.86em;font-weight:600;letter-spacing:.015em;font-variant-numeric:tabular-nums}
+#game #hudLeft #powerHUD .bp-head small:after{content:'›';margin-left:.55em;color:var(--hh-hi);font:600 1.3em/.85 var(--hei)}
+#game #hudLeft #powerHUD .bp-head:after{display:none}
+#game #hudLeft #powerHUD .bp-track,#game #questDock #currentQuest .meter{
+ height:.42em;width:auto;min-width:0;transform:none;box-shadow:0 0 0 1px #81b6e238;
+ background:#03132bde;border-radius:2px;overflow:hidden
+}
+#game #hudLeft #powerHUD .bp-track:after{background:repeating-linear-gradient(to right,transparent 0 calc(10% - 1px),#08173290 calc(10% - 1px) 10%)}
+#game #questDock #currentQuest{
+ margin-top:.88em;padding:.86em var(--hh-p) .9em;clip-path:var(--hh-corner);color:var(--hh-hi);
+ display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 .42em;line-height:1.4;
+}
+#game #questDock #currentQuest:before,#game #play #mapStats:before{
+ content:'';position:absolute;inset:0 0 auto 0;width:auto;height:2px;transform:none;
+ background:linear-gradient(110deg,currentColor 24%,transparent 24% 25%,currentColor 25% 27%,transparent 27% 28%,currentColor 28% 30%,transparent 30%)
+}
+#game #questDock #currentQuest :is(.edge,.divider),#game #questDock #currentQuest:after{display:none}
+#game #questDock #currentQuest .target{position:static;display:block;transform:none;float:none;margin:0;font-size:1.38em;filter:none;width:1em;height:1em}
+#game #questDock #currentQuest .target svg{width:100%;height:100%}
+#game #questDock #currentQuest .taskname{display:flex;align-items:center;gap:.8em;height:auto;color:var(--hh-hi)}
+#game #questDock #currentQuest .taskname small{font:700 1em/1.4 var(--hei);letter-spacing:.045em}
+#game #questDock #currentQuest .taskname em{
+ margin-left:auto;color:var(--hh-cyan);font:600 .84em/1.5 var(--hei);letter-spacing:.02em;
+}
+#game #questDock #currentQuest .taskname em:before{
+ content:'';display:inline-block;width:.42em;height:.42em;vertical-align:.2em;border-radius:50%;
+ background:currentColor;box-shadow:0 0 .52em #50cbf966;margin-right:.45em
+}
+#game #questDock #currentQuest strong{
+ display:-webkit-box;grid-column:1/-1;margin:.42em 1.1em .13em 0;color:#fff;
+ font:750 1.27em/1.4 var(--hei);letter-spacing:.015em;white-space:normal;min-width:0;
+ overflow-wrap:anywhere;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden
+}
+#game #questDock #currentQuest .i-next{
+ display:block;position:absolute;right:var(--hh-p);top:calc(50% - .75em);width:.96em;height:1.2em;
+ stroke-width:2.4;color:var(--hh-hi)
+}
+#game #questDock .mission-goal:not([hidden]){
+ grid-column:1/-1;display:flex;align-items:center;gap:.6em;min-width:0;
+ font:500 .9em/1.45 var(--hei);color:var(--hh-low);padding-right:.8em
+}
+#game #questDock .mission-goal span:first-child{flex:none;color:var(--hh-cyan);font-size:.93em}
+#game #questDock .mission-goal span+span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#game #questDock #currentQuest .steps{
+ display:flex;grid-column:1/-1;gap:.9em;margin:.64em 0 0;align-items:center;
+ font:600 .86em/1.25 var(--hei);color:var(--hh-low);font-variant-numeric:tabular-nums;letter-spacing:.015em
+}
+#game #questDock #currentQuest .steps .meter{flex:auto;height:.42em}
+#game #questDock #currentQuest .steps .meter:after{display:none}
+#game #questDock #currentQuest .steps .meter b{background:linear-gradient(95deg,#1a9aff,#67e1ff);border:0}
+#game #questDock #currentQuest .steps span:last-child{white-space:nowrap;margin:0}
+
+/* Narrow utility rows share one dark rail, keeping the art and actor unobstructed. */
+#game .tools.hideable,#game #play #lifeTools{
+ display:flex;align-items:stretch;justify-content:center;gap:0;right:var(--pad);left:auto;bottom:auto;
+ background:var(--hh-bg);border:1px solid var(--hh-edge);border-radius:8px;
+ box-shadow:0 3px 12px #03132e35,inset 0 1px #efffff0d;overflow:hidden;
+ font-family:var(--hei);width:auto;padding:0
+}
+#game #play #lifeTools{top:calc(var(--top) + var(--hh-tools) + 10px)}
+#game .tools.hideable .tool,#game #play #lifeTools button{
+ position:relative;min-height:0;padding:0;border-radius:0;clip-path:none;transform:none;
+ color:#f1f7ff;text-shadow:none;background:transparent;border:0;box-shadow:none;
+ transition:background .18s ease, color .18s ease;
+}
+#game #play #lifeTools button{font:600 .89em/1.3 var(--hei);gap:.42em;letter-spacing:.025em}
+#game .tools.hideable .tool{width:var(--hh-tools);height:var(--hh-tools);font-size:calc(var(--hh-tools) * .47);backdrop-filter:none}
+#game .tools.hideable .tool:after{display:none}
+#game #play #lifeTools button{width:auto;padding:.77em .95em;min-height:34px}
+#game #play #lifeTools button .ki-icon{color:var(--hh-cyan);font-size:1.1em}
+#game .tools.hideable .tool+.tool:before,#game #play #lifeTools button+button:before{
+ content:'';display:block;position:absolute;inset:27% auto 27% 0;width:1px;height:auto;background:var(--hh-rim)
+}
+#game .tools.hideable .tool:is(:hover,:focus-visible,[aria-pressed=true]),#game #play #lifeTools button:is(:hover,:focus-visible){
+ color:var(--hh-hi);background:#6fbaff29;box-shadow:none
+}
+#game #play #lifeTools button:hover .ki-icon{color:var(--hh-hi)}
+/* A shared radar renderer, larger labels and fewer rings on the small card. */
+#game #play #mapStats .octa{height:auto;width:100%;max-width:none;display:block;margin:.55em auto .4em;background:radial-gradient(closest-side,#148bd54f,transparent)}
+#game #play #mapStats .octa .axis-name{font:650 18px var(--hei);fill:#f3f9ff}
+#game #play #mapStats .octa :is(.u,.v){font:700 18px/1.2 Arial,var(--hei);fill:var(--hh-cyan);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+#game #play #mapStats .octa .u{fill:var(--hh-low)}
+#game #play #mapStats .octa :is(.odd,.second){display:none}
+#game #play #mapStats .octa .orbit{stroke:#8bccf975;stroke-width:2;stroke-dasharray:2 5}
+#game #play #mapStats .octa .axis{stroke:#a7ceff50}
+#game #play #mapStats .octa .even{stroke:#8ebafd82;stroke-width:1.3}
+#game #play #mapStats .octa .rim{fill:#9cdaff}
+#game #play #mapStats .cp-caption{display:block;padding:.56em 0 0;font:600 .9em/1.33 var(--hei);border-top:1px solid var(--hh-rim);color:var(--hh-low);letter-spacing:.035em}
+#game #play #mapStats:hover{filter:brightness(1.15)}
+body.ki #game .guide .bubble{
+ background:var(--hh-bg);border:1px solid #a9dbffb2;
+ box-shadow:0 3px 7px #03142f50,inset 0 1px 0 #d4e9ff2b;letter-spacing:.03em
+}
+#game #hudLeft button:focus-visible,#game #play #mapStats:focus-visible,#game .tools .tool:focus-visible,#game #play #lifeTools button:focus-visible{
+ outline:2px solid var(--hh-cyan);outline-offset:-3px
+}
+
+@media (max-width:990px),(max-height:655px){
+ #game{--hh-w:min(274px,34vw);--hh-font:13px;--hh-face:52px;--hh-tools:36px;--hh-p:.85em}
+ #game #play #lifeTools button{font-size:13px;padding:.64em .74em}
+ #game #hudLeft>.idcard{gap:.7em;padding:.68em var(--hh-p)}
+}
+@media (max-width:720px),(max-height:475px){
+ #game{--hh-tools:31px;--hh-cut:10px;--hh-w:min(250px,35.5vw);--hh-face:42px;--hh-font:12px;--hh-p:.73em}
+ #game #hudLeft>.idcard{gap:.6em;padding:.65em var(--hh-p)}
+ #game #hudLeft .identity{column-gap:.53em;row-gap:.28em}
+ #game #hudLeft .identity b{font-size:1.26em}
+ #game #hudLeft .identity small{font-size:.93em;padding:.08em .42em}
+ #game #hudLeft .place{gap:.38em}
+ #game #hudLeft #powerHUD{padding:.55em var(--hh-p) .72em}
+ #game #hudLeft #powerHUD .bp-head small{font-size:.93em}
+ #game #questDock #currentQuest{padding:.7em var(--hh-p);margin-top:.68em}
+ #game #questDock #currentQuest .taskname em,#game #questDock #currentQuest .steps{font-size:.92em}
+ #game #questDock #currentQuest strong{font-size:1.24em;margin-top:.36em}
+ #game #play #lifeTools button{font-size:12px;gap:.33em}
+}
+@media (max-width:720px) and (max-aspect-ratio:1/1){
+ #game{--hh-w:min(310px,100vw - 2 * var(--pad) - 3 * var(--hh-tools) - 12px);--hh-tools:clamp(30px,8.1vw,36px)}
+ #game .tools.hideable #artBook{display:none}
+ #game #play #lifeTools{flex-direction:column;width:calc(var(--hh-tools) * 3 + 2px);top:calc(var(--top) + var(--hh-tools) + 10px)}
+ #game #play #lifeTools button{padding:0 3px;width:100%;height:calc(var(--hh-tools) * 1.11);min-height:0;justify-content:center}
+ #game #play #lifeTools button+button:before{inset:0 9% auto 9%;width:auto;height:1px}
+}
+@media (max-width:825px) and (aspect-ratio > 1/1),(max-height:475px) and (aspect-ratio > 1/1){
+ #game #play #lifeTools{flex-direction:row;max-width:calc(100vw - var(--hh-w) - 2 * var(--pad) - 9px)}
+ #game #play #lifeTools button{padding:0 .66em;min-height:31px}
+}
+@media (max-width:910px) and (aspect-ratio > 1/1){
+ #game #play #lifeTools button{padding:0 clamp(.24em,4.4vw - 21px,.75em);gap:0;letter-spacing:0}
+ #game #play #lifeTools button :is(.ki-icon,svg){display:none}
+}
+@media (min-width:480px) and (max-width:540px) and (aspect-ratio > 1/1){
+ #game #play #lifeTools #quickStats{display:flex;align-items:center;justify-content:center}
+ #game #play #lifeTools button{font-size:11px}
+}
+@media (max-width:355px),(max-width:570px) and (aspect-ratio > 1/1),(max-height:695px){
+ #game{--hh-face:36px;--hh-p:.63em;--hh-font:11.6px}
+ #game #hudLeft>.idcard{gap:.45em;padding:.49em var(--hh-p)}
+ #game #hudLeft .identity small:before{display:none}
+ #game #hudLeft .identity small{padding:.04em .31em}
+ #game #hudLeft #powerHUD{gap:.42em;padding:.45em var(--hh-p) .62em}
+ #game #questDock #currentQuest{padding:.62em var(--hh-p);margin-top:.64em}
+ #game #questDock #currentQuest strong{margin:.27em 1em .1em 0;-webkit-line-clamp:1}
+ #game #questDock #currentQuest .steps{margin-top:.45em}
+}
+@media (max-height:620px) and (max-aspect-ratio:1/1){
+ body.ki #game #start .signature .brand{top:max(9.7%,calc(var(--top) + var(--hh-tools) + 10px));width:min(51vw,24dvh)}
+}
+
+
+/* Preserve the name, title and progress bar even for the longest ranks. */
+@media (max-width:350px),(max-width:615px) and (min-aspect-ratio:1/1){
+ #game #hudLeft #powerHUD .bp-head:has(em) svg{display:none}
+ #game #hudLeft #powerHUD .bp-head:has(em){gap:.2em}
+ #game #hudLeft #powerHUD .bp-head:has(em) b{font-size:1.38em}
+ #game #hudLeft #powerHUD .bp-head:has(em) small:after{margin-left:.35em}
+ #game #hudLeft .place .realm-title{font-size:.94em}
+}
+@media (max-width:820px) and (max-aspect-ratio:1/1){
+ #game #play #lifeTools #quickArchive{display:flex;align-items:center;justify-content:center}
+ #game #questDock #currentQuest strong{-webkit-line-clamp:1}
+}
+@media (max-width:720px) and (max-aspect-ratio:1/1) and (min-height:745px) and (min-width:360px){
+ #game{--hh-face:48px;--hh-font:13px}
+ #game #play #lifeTools button{height:calc(var(--hh-tools)*1.18)}
+ #game #questDock #currentQuest strong{-webkit-line-clamp:2}
+}
+/* Both the actor and its hit area use the same remaining height below the
+   rail. Resolve the original --actor at the parent before capping it. */
+@media (max-aspect-ratio:1/1){
+ #game{--hh-actor:min(var(--actor),max(25dvh,100dvh - var(--ground) - var(--top) - var(--hh-height,0px) - 6px))}
+ #game #play,#game #people{--actor:var(--hh-actor)}
+}
+@container (max-width:166px){
+ #game #hudLeft #powerHUD .bp-head em{display:none}
+ #game #hudLeft #powerHUD .bp-head svg{display:none}
+}
+@media (max-aspect-ratio:1/1) and (min-width:721px){
+ #game #play #lifeTools #quickArchive{display:flex;align-items:center;justify-content:center}
+ #game #play #lifeTools button{padding-inline:.65em}
+}

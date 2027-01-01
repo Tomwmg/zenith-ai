@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+ <defs>
+  <symbol id="ki-peak" viewBox="0 0 24 24">
+   <circle cx="16.5" cy="6" r="2.5" fill="currentColor" stroke="none"/>
+   <path d="M2 18 10 6l4.7 7 2.6-2.8L22 18H2Zm5-7 2.7 1.2 2.9-2.2M6 21h12"/>
+  </symbol>
+  <symbol id="ki-book" viewBox="0 0 24 24">
+   <path d="M12 7Q7 3 2 5v13q5-2 10 2 5-4 10-2V5q-5-2-10 2v13M5 9l4 1M5 13l4 1m6-4 4-1m-4 5 4-1"/>
+  </symbol>
+  <symbol id="ki-uniform" viewBox="0 0 24 24">
+   <path d="m8 3-4 2L1 12l4 2 2-4-1 11h12l-1-11 2 4 4-2-3-7-4-2-4 5-4-5Zm4 5-5 6h10M13 6l2 3M7 17h10"/>
+  </symbol>
+ </defs>
+</svg>

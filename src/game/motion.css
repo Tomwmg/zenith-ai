@@ -1,0 +1,27 @@
+/* The game still owns layout, the guide's button and the portrait switch. */
+#people .mountainSkin,#people .mountainAir{
+ position:absolute;display:block;pointer-events:none;user-select:none;
+}
+#people .mountainSkin{left:-15%;top:-15%;width:130%;height:130%;visibility:hidden}
+#people .mountainAir{
+ height:calc(var(--actor) * 1.26);aspect-ratio:1/1;width:auto;
+ bottom:calc(var(--ground) - var(--actor) * .13);left:var(--center);transform:translateX(-50%);
+}
+body.still #people .mountainAir{display:none}
+body:not(.still) #game:not(.photoMode) .walker.mountainLive,
+body:not(.still) #people .pet.mountainLive{background-image:none}
+body:not(.still) #game:not(.photoMode) .walker.mountainLive>.mountainSkin,
+body:not(.still) #people .pet.mountainLive>.mountainSkin{visibility:inherit}
+body:not(.still) #people .pet.mountainLive{animation:none}
+body.arrived:not(.quiet) #people .pet{pointer-events:auto}
+#people .pet{transform-origin:43% 61%}
+#people .pet:after{
+ content:"";position:absolute;inset:-15%;pointer-events:none;
+ background:radial-gradient(ellipse closest-side,#fff6c387,#89fff146 48%,transparent);
+ opacity:0;transition:opacity .32s;
+}
+body.arrived:not(.still):not(.quiet) #people .guide:is(:hover,:focus-visible) .pet:after{opacity:.43}
+body:not(.still) #people .pet.mountainLive,
+body:not(.still) #people .guide .life{will-change:transform}
+body.still #people .guide :is(.pet,.life){transform:none!important}
+#people .mountainAir{width:calc(var(--actor) * 1.26)}

@@ -1,0 +1,64 @@
+/* Reading and editing current scores. The full testing checklist lives in its own panel. */
+#content .cp-key {font-size:12px;line-height:1.65}
+#content .bl-current .cp-key span:before {display:inline-block;content:"";width:8px;height:8px;vertical-align:1px;margin-right:6px;border-radius:50%;background:var(--jade)}
+#content .bl-current .cp-key span+span:before {width:16px;height:0;background:none;border-top:2px dashed var(--gold);vertical-align:4px;border-radius:0}
+#content .bl-current .p-stat{grid-template-columns:76px minmax(10px,1fr) auto 14px}
+#content .bl-current .p-stat>small{color:var(--jade);font-size:17px}
+#content .bl-current .cp-reference{min-width:0}
+#content .bl-current .p-stat>span{white-space:nowrap}
+#content .bl-ruler {display:block;margin:5px auto 0;font:12px/1.6 var(--hei);padding:4px 14px;color:var(--light);border:1px solid var(--edge);border-radius:24px;background:#06132459}
+#content .bl-ruler:hover,#content .bl-ruler:focus-visible {border-color:var(--gold)}
+#content .cp-top .pill {max-width:100%;overflow-wrap:anywhere}
+#content .as-root .bl-editor {padding:10px 14px;border:1px solid #d9b86a51;border-left:3px solid #ffc658;background:#f6ae1c0a;border-radius:4px}
+#content .bl-editor>p {margin:0 0 4px;font:14px/1.65 var(--hei);overflow-wrap:anywhere}
+#content .bl-editor details,#content .bl-rest {padding:0;background:none;border:none}
+#content .bl-editor summary,#content .bl-rest summary {font:650 14px/1.6 var(--hei);padding:.4em 0;cursor:pointer;color:#ffdb8b}
+#content .bl-editor form {padding:8px 0}
+#content .bl-editor [name=note] {min-height:66px}
+#content .bl-editor .muted {margin:0;font-size:13px}
+#content .as-root .bl-skills {grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#content .bl-skills .as-skill {grid-template-columns:35px minmax(0,1fr) auto;padding:13px;gap:12px;min-height:104px}
+#content .bl-skills .as-glyph {width:35px;height:35px}
+#content .bl-skills .as-skill strong {font-size:16px;letter-spacing:.02em;line-height:1.4;overflow-wrap:anywhere}
+#content .bl-skills .as-end b {font-size:15px;white-space:nowrap}
+#content .bl-skills .as-rank i {width:7px;height:7px}
+#content .bl-skills .as-tag {font-size:13px;letter-spacing:0}
+#content .bl-skills .as-end small {white-space:nowrap;font-size:12px;letter-spacing:0}
+#content .bl-rest {padding:6px 0;border-top:1px solid var(--edge)}
+#content .bl-rest>summary {color:var(--jade)}
+#content .bl-rest[open]>summary {margin-bottom:8px}
+@media(max-width:730px){
+ #content .as-root .bl-skills {grid-template-columns:minmax(0,1fr);gap:6px}
+ #content .bl-skills .as-skill {min-height:87px;padding:9px 12px;gap:9px}
+ #content .bl-skills .as-skill>span:nth-child(2){gap:2px}
+ #content .bl-skills .as-skill .as-glyph{display:block}
+ #content .cp-axes .p-stat {min-height:40px;padding:7px 0;gap:4px}
+ #content .cp-key {font-size:11px}
+}
+@media(max-width:380px){
+ #content .bl-skills .as-skill {grid-template-columns:minmax(0,1fr) auto}
+ #content .bl-skills .as-skill .as-glyph {display:none}
+ #content .cp-top .p-info .row .pill{white-space:normal;line-height:1.4}
+ #content .cp-axes .p-stat {grid-template-columns:65px minmax(4px,1fr) auto 46px}
+ #content .cp-axes .p-stat small{font-size:11px}
+ #content .cp-axes .p-stat span:first-child{font-size:14px}
+ #content .cp-reference {font-size:12px;gap:4px}
+ #content #refLevel {width:66%;padding-inline:4px;font-size:12px}
+}
+@media(max-width:460px){
+ #content .tabs:has(+ .cp-top){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-bottom:10px}
+ #content .tabs:has(+ .cp-top) button{font-size:13px;letter-spacing:0;padding:11px 0;white-space:nowrap}
+ #content .cp-axes.bl-current .p-stat{grid-template-columns:66px minmax(4px,1fr) auto 12px}
+ #content .cp-top .p-art span{font-size:10.5px}
+ #content .as-root .as-steps button{padding-inline:0}
+ #content .as-root .as-steps small {font-size:10px;line-height:1.35;letter-spacing:0;white-space:normal}
+}
+
+@media(max-width:495px){
+ #content .as-root .bl-skill-head {display:grid;grid-template-columns:1fr;gap:8px}
+ #content .as-root .bl-skill-head>:first-child {display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;justify-content:space-between}
+ #content .as-root .bl-skill-head h3 {margin:0;font-size:17px}
+ #content .as-root .bl-skill-head .muted {margin:0;font-size:11px}
+ #content .as-root .bl-skill-head .actions {display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+ #content .as-root .as-steps button small {text-wrap:balance}
+}

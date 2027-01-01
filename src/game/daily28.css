@@ -1,0 +1,34 @@
+/* The journal and today's editable page share the same corner. */
+#game #play .saveSpot {right:clamp(12px,1.55vw,30px);bottom:calc(6dvh + env(safe-area-inset-bottom));transform:translateY(50%);text-align:center}
+#game #play .day28-links{display:flex;align-items:center;justify-content:center;gap:.48em;font:650 clamp(13px,1.02vw,18px)/1.35 var(--hei)}
+#game #play .day28-links button{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;font:inherit;min-height:2.05em;margin:0;letter-spacing:.02em;padding:.15em .14em;color:#ecf6ff}
+#game #play .day28-links button:hover{color:var(--hh-hi)}
+#game #play .day28-links button+button{position:relative;padding-left:.82em}
+#game #play .day28-links button+button:before{position:absolute;content:'';inset:28% auto 28% 0;border-left:1px solid var(--hh-edge)}
+#game #play .day28-links button>svg{margin:0 .33em 0 0;width:1.11em;height:1.11em;color:var(--hh-hi);font-size:1em}
+#game #play #day28-status{font:500 clamp(11px,.88vw,16px)/1.4 var(--hei);letter-spacing:.03em;margin:.12em auto 0;color:#d2e7ff;white-space:nowrap}
+#game #play #day28-status:is([data-sync=conflict],[data-sync=changed],[data-sync=offline]){color:var(--hh-hi)}
+#game #play #day28-status:is([data-sync=conflict],[data-sync=changed],[data-sync=offline]) i{background:#ffa85c;box-shadow:0 0 5px #f80}
+body:not(.ki) #game #play .saveSpot{bottom:calc(5.8dvh + env(safe-area-inset-bottom));text-shadow:0 1px 4px #062635}
+@media (max-width:1210px),(max-height:667px) {
+ #game #play .day28-links button>svg{display:none}
+ #game #play .day28-links{font-size:12px;gap:.24em}
+ #game #play .day28-links button+button{padding-left:.64em}
+}
+@media (max-width:850px),(max-aspect-ratio:1/1),(max-height:580px) {
+ #game #play .saveSpot{display:none}
+}
+#desk-jump .desk-links .desk-specific>div{grid-template-columns:minmax(0,1fr);gap:6px}
+#desk-jump .desk-links .desk-specific button{display:flex;gap:.8em;align-items:center;padding:10px 12px;text-align:left;min-height:3.2em;min-width:0}
+#desk-jump .desk-specific button :is(small,em){flex:none;font:550 .87em/1.5 var(--hei);color:var(--desk-jade)}
+#desk-jump .desk-specific button small{padding:1px 5px;border-radius:4px;background:var(--desk-hover);min-width:3.25em;text-align:center}
+#desk-jump .desk-specific button span{min-width:0;overflow-wrap:anywhere}
+#desk-jump .desk-specific button em{color:var(--desk-muted);margin-left:auto;max-width:36%;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+#desk-jump .desk-links:not(:has(button:focus)) .desk-first{color:var(--desk-gold);border-color:var(--desk-gold);background:var(--desk-select)}
+#desk-jump .desk-field{z-index:1}
+#desk-jump .desk-links button{scroll-margin-block:72px 15px}
+@media(max-width:460px){
+ #desk-jump .desk-links .desk-specific button{gap:.5em;padding-inline:8px}
+ #desk-jump .desk-specific button em{max-width:27%}
+ #desk-jump input::placeholder{font-size:13px}
+}
